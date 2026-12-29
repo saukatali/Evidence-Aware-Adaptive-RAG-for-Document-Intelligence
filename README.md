@@ -1,0 +1,1 @@
+# Evidence-Aware-Adaptive-RAG-for-Document-Intelligence
