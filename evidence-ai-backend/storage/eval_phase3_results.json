@@ -1,0 +1,88 @@
+{
+  "total_cases": 160,
+  "embedding_model": "Xenova/multilingual-e5-base@1.0.0",
+  "reranker_backend": "neural_cross_encoder",
+  "nli_verifier_backend": "neural_nli",
+  "retrieval_overall": {
+    "queries": 120,
+    "precision_at_3": 0.4306,
+    "recall_at_3": 0.9583,
+    "mrr": 0.9619,
+    "ndcg_at_3": 0.9459,
+    "citation_accuracy": 0.9417,
+    "answer_correctness": 0.9417,
+    "avg_latency_ms": 139.7,
+    "p95_latency_ms": 181.3
+  },
+  "by_category": {
+    "multi_hop": {
+      "count": 35,
+      "precision_at_3": 0.4952,
+      "recall_at_3": 0.9857,
+      "mrr": 0.9857,
+      "ndcg_at_3": 0.9779,
+      "citation_accuracy": 0.9714,
+      "answer_correctness": 0.9143,
+      "avg_latency_ms": 148.4
+    },
+    "cross_doc": {
+      "count": 30,
+      "precision_at_3": 0.5556,
+      "recall_at_3": 0.95,
+      "mrr": 0.9778,
+      "ndcg_at_3": 0.9366,
+      "citation_accuracy": 0.9667,
+      "answer_correctness": 0.9333,
+      "avg_latency_ms": 112.9
+    },
+    "table_lookup": {
+      "count": 25,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "mrr": 1.0,
+      "ndcg_at_3": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_correctness": 1.0,
+      "avg_latency_ms": 117.0
+    },
+    "hindi": {
+      "count": 15,
+      "precision_at_3": 0.2889,
+      "recall_at_3": 0.8,
+      "mrr": 0.8067,
+      "ndcg_at_3": 0.77,
+      "citation_accuracy": 0.7333,
+      "answer_correctness": 0.8667,
+      "avg_latency_ms": 141.3
+    },
+    "hinglish": {
+      "count": 15,
+      "precision_at_3": 0.3333,
+      "recall_at_3": 1.0,
+      "mrr": 0.9667,
+      "ndcg_at_3": 0.9754,
+      "citation_accuracy": 0.9333,
+      "answer_correctness": 1.0,
+      "avg_latency_ms": 209.3
+    }
+  },
+  "numerical_accuracy": {
+    "cases": 20,
+    "exact_match_accuracy": 1.0,
+    "source_validation_rate": 1.0,
+    "avg_latency_ms": 0.13
+  },
+  "contradiction_detection": {
+    "cases": 20,
+    "accuracy": 0.95,
+    "precision": 0.9091,
+    "recall": 1.0,
+    "f1": 0.9524,
+    "tp": 10,
+    "tn": 9,
+    "fp": 1,
+    "fn": 0,
+    "batch_total_ms": 1424.1
+  },
+  "faithfulness_mean_pct": 85.0
+}

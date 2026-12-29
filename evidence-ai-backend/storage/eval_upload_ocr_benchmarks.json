@@ -1,0 +1,88 @@
+{
+  "ocr_capabilities": {
+    "enabled": true,
+    "available": true,
+    "engine": "tesseract",
+    "binary_found": true,
+    "version": "tesseract v5.4.0.20240606",
+    "tessdata_dir": "D:\\@@kh_EvidenceAi\\evidence-ai-backend\\storage\\tessdata",
+    "languages_configured": "eng+hin",
+    "languages_available": [
+      "eng",
+      "hin"
+    ],
+    "effective_languages": "eng+hin",
+    "dpi": 200,
+    "osd_rotation_available": true,
+    "deskew_enabled": true
+  },
+  "benchmarks": [
+    {
+      "scenario": "5mb_searchable_pdf",
+      "size_mb": 5.0,
+      "pages": 2,
+      "mode": "text_layer",
+      "ocr_pages": 0,
+      "ocr_conf": null,
+      "extract_ocr_ms": 221.1,
+      "ms_per_page": 110.6,
+      "throughput_mb_per_s": 22.61,
+      "rss_delta_mb": 1.1
+    },
+    {
+      "scenario": "5mb_scanned_pdf",
+      "size_mb": 5.49,
+      "pages": 2,
+      "mode": "ocr",
+      "ocr_pages": 2,
+      "ocr_conf": 96.18,
+      "extract_ocr_ms": 3543.1,
+      "ms_per_page": 1771.6,
+      "throughput_mb_per_s": 1.55,
+      "rss_delta_mb": -27.3
+    },
+    {
+      "scenario": "50mb_searchable_pdf",
+      "size_mb": 50.0,
+      "pages": 2,
+      "mode": "text_layer",
+      "ocr_pages": 0,
+      "ocr_conf": null,
+      "extract_ocr_ms": 451.6,
+      "ms_per_page": 225.8,
+      "throughput_mb_per_s": 110.73,
+      "rss_delta_mb": -17.7
+    },
+    {
+      "scenario": "50mb_scanned_pdf",
+      "size_mb": 50.0,
+      "pages": 2,
+      "mode": "ocr",
+      "ocr_pages": 2,
+      "ocr_conf": 96.18,
+      "extract_ocr_ms": 4203.8,
+      "ms_per_page": 2101.9,
+      "throughput_mb_per_s": 11.89,
+      "rss_delta_mb": -40.0
+    }
+  ],
+  "real_user_clode_pdf": {
+    "file": "95fa761f-e8f3-42d4-b890-f334ea2f30dc_351bd488_clode computing_compressed.pdf",
+    "size_mb": 5.73,
+    "pages": 18,
+    "ocr_pages": 18,
+    "extraction_mode": "ocr",
+    "ocr_confidence_avg": 40.69,
+    "total_chars": 9788,
+    "chunks_created": 18,
+    "embedding_dim": 768,
+    "ocr_total_ms": 150624.8,
+    "ocr_ms_per_page": 8368.0,
+    "chunking_ms": 2.4,
+    "embedding_16_chunks_ms": 11432.4,
+    "rss_before_mb": 179.6,
+    "rss_after_mb": 156.2,
+    "cpu_pct_sample": 11.4,
+    "sample_text": "gg Mest Sumo ARCS SPR ee Suuketeli asenbhat 525 [\u096e1185 eee Be 8105-51\u201c: corona"
+  }
+}

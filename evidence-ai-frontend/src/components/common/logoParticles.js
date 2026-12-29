@@ -1,0 +1,88 @@
+/**
+ * Exact 72-particle circular distribution measured from the reference EvidenceAI emblem
+ * on a 100x100 viewBox, mapped to the exact brand palette:
+ *   - Orange particles: #FF641F
+ *   - Grey particles: #777777
+ *   - Light grey particles: #B5B5B5
+ */
+export const EMBLEM_PARTICLES = [
+  // Orange particles (#FF641F)
+  { cx: 50.4, cy: 9.2, r: 3.04, color: '#FF641F', tone: 'orange', delay: 0.04 },
+  { cx: 75.4, cy: 85.0, r: 2.94, color: '#FF641F', tone: 'orange', delay: 0.14 },
+  { cx: 14.6, cy: 37.4, r: 2.80, color: '#FF641F', tone: 'orange', delay: 0.22 },
+  { cx: 66.4, cy: 83.9, r: 1.83, color: '#FF641F', tone: 'orange', delay: 0.30 },
+  { cx: 3.8, cy: 46.1, r: 1.66, color: '#FF641F', tone: 'orange', delay: 0.38 },
+  { cx: 59.0, cy: 9.4, r: 1.61, color: '#FF641F', tone: 'orange', delay: 0.10 },
+  { cx: 74.9, cy: 15.5, r: 1.39, color: '#FF641F', tone: 'orange', delay: 0.26 },
+  { cx: 34.4, cy: 90.1, r: 1.31, color: '#FF641F', tone: 'orange', delay: 0.34 },
+  { cx: 91.9, cy: 69.5, r: 1.24, color: '#FF641F', tone: 'orange', delay: 0.18 },
+  { cx: 21.4, cy: 83.6, r: 1.24, color: '#FF641F', tone: 'orange', delay: 0.42 },
+  { cx: 27.0, cy: 89.3, r: 1.21, color: '#FF641F', tone: 'orange', delay: 0.08 },
+  { cx: 75.2, cy: 9.7, r: 1.16, color: '#FF641F', tone: 'orange', delay: 0.24 },
+  { cx: 38.0, cy: 11.5, r: 1.14, color: '#FF641F', tone: 'orange', delay: 0.36 },
+  { cx: 70.1, cy: 90.7, r: 1.14, color: '#FF641F', tone: 'orange', delay: 0.12 },
+  { cx: 57.5, cy: 3.0, r: 1.14, color: '#FF641F', tone: 'orange', delay: 0.28 },
+  { cx: 44.4, cy: 4.0, r: 1.09, color: '#FF641F', tone: 'orange', delay: 0.20 },
+  { cx: 81.2, cy: 13.6, r: 0.99, color: '#FF641F', tone: 'orange', delay: 0.44 },
+
+  // Light grey particles (#B5B5B5)
+  { cx: 29.5, cy: 12.3, r: 2.18, color: '#B5B5B5', tone: 'light', delay: 0.06 },
+  { cx: 43.6, cy: 15.1, r: 1.93, color: '#B5B5B5', tone: 'light', delay: 0.16 },
+  { cx: 50.1, cy: 18.5, r: 1.78, color: '#B5B5B5', tone: 'light', delay: 0.28 },
+  { cx: 24.0, cy: 28.1, r: 1.63, color: '#B5B5B5', tone: 'light', delay: 0.12 },
+  { cx: 57.1, cy: 97.0, r: 1.51, color: '#B5B5B5', tone: 'light', delay: 0.34 },
+  { cx: 20.4, cy: 15.0, r: 1.19, color: '#B5B5B5', tone: 'light', delay: 0.22 },
+  { cx: 44.1, cy: 88.1, r: 2.03, color: '#B5B5B5', tone: 'light', delay: 0.38 },
+  { cx: 82.4, cy: 66.7, r: 1.95, color: '#B5B5B5', tone: 'light', delay: 0.10 },
+  { cx: 35.8, cy: 18.2, r: 1.93, color: '#B5B5B5', tone: 'light', delay: 0.24 },
+  { cx: 89.0, cy: 53.4, r: 1.83, color: '#B5B5B5', tone: 'light', delay: 0.40 },
+  { cx: 66.6, cy: 7.0, r: 1.78, color: '#B5B5B5', tone: 'light', delay: 0.18 },
+  { cx: 83.7, cy: 81.2, r: 1.43, color: '#B5B5B5', tone: 'light', delay: 0.30 },
+  { cx: 68.7, cy: 12.9, r: 1.43, color: '#B5B5B5', tone: 'light', delay: 0.08 },
+  { cx: 41.3, cy: 94.5, r: 1.43, color: '#B5B5B5', tone: 'light', delay: 0.44 },
+
+  // Grey particles (#777777)
+  { cx: 58.9, cy: 89.7, r: 2.52, color: '#777777', tone: 'grey', delay: 0.05 },
+  { cx: 20.5, cy: 21.7, r: 2.30, color: '#777777', tone: 'grey', delay: 0.19 },
+  { cx: 49.9, cy: 93.2, r: 2.18, color: '#777777', tone: 'grey', delay: 0.31 },
+  { cx: 89.4, cy: 63.0, r: 2.18, color: '#777777', tone: 'grey', delay: 0.13 },
+  { cx: 85.0, cy: 74.3, r: 2.13, color: '#777777', tone: 'grey', delay: 0.27 },
+  { cx: 96.2, cy: 50.2, r: 2.00, color: '#777777', tone: 'grey', delay: 0.39 },
+  { cx: 8.8, cy: 54.7, r: 1.81, color: '#777777', tone: 'grey', delay: 0.11 },
+  { cx: 27.8, cy: 19.2, r: 1.71, color: '#777777', tone: 'grey', delay: 0.25 },
+  { cx: 9.7, cy: 31.1, r: 1.63, color: '#777777', tone: 'grey', delay: 0.37 },
+  { cx: 82.8, cy: 59.4, r: 1.58, color: '#777777', tone: 'grey', delay: 0.09 },
+  { cx: 22.1, cy: 34.7, r: 1.58, color: '#777777', tone: 'grey', delay: 0.21 },
+  { cx: 10.1, cy: 48.8, r: 1.58, color: '#777777', tone: 'grey', delay: 0.33 },
+  { cx: 77.5, cy: 77.3, r: 1.56, color: '#777777', tone: 'grey', delay: 0.15 },
+  { cx: 58.9, cy: 82.4, r: 1.53, color: '#777777', tone: 'grey', delay: 0.29 },
+  { cx: 17.0, cy: 29.7, r: 1.53, color: '#777777', tone: 'grey', delay: 0.41 },
+  { cx: 16.4, cy: 45.3, r: 1.51, color: '#777777', tone: 'grey', delay: 0.07 },
+  { cx: 62.9, cy: 14.9, r: 1.43, color: '#777777', tone: 'grey', delay: 0.23 },
+  { cx: 95.4, cy: 58.7, r: 1.41, color: '#777777', tone: 'grey', delay: 0.35 },
+  { cx: 4.8, cy: 60.9, r: 1.26, color: '#777777', tone: 'grey', delay: 0.17 },
+  { cx: 7.6, cy: 39.8, r: 1.24, color: '#777777', tone: 'grey', delay: 0.43 },
+  { cx: 13.7, cy: 23.6, r: 1.24, color: '#777777', tone: 'grey', delay: 0.13 },
+  { cx: 51.5, cy: 81.6, r: 1.24, color: '#777777', tone: 'grey', delay: 0.27 },
+  { cx: 63.6, cy: 19.7, r: 1.21, color: '#777777', tone: 'grey', delay: 0.39 },
+  { cx: 21.2, cy: 41.3, r: 1.19, color: '#777777', tone: 'grey', delay: 0.09 },
+  { cx: 78.6, cy: 71.4, r: 1.16, color: '#777777', tone: 'grey', delay: 0.21 },
+  { cx: 64.3, cy: 94.3, r: 1.16, color: '#777777', tone: 'grey', delay: 0.33 },
+  { cx: 36.7, cy: 6.4, r: 1.11, color: '#777777', tone: 'grey', delay: 0.15 },
+  { cx: 56.8, cy: 16.0, r: 1.06, color: '#777777', tone: 'grey', delay: 0.29 },
+  { cx: 51.8, cy: 86.0, r: 1.04, color: '#777777', tone: 'grey', delay: 0.41 },
+  { cx: 44.3, cy: 81.6, r: 0.92, color: '#777777', tone: 'grey', delay: 0.07 },
+  { cx: 41.6, cy: 19.8, r: 0.77, color: '#777777', tone: 'grey', delay: 0.19 },
+  { cx: 71.2, cy: 79.9, r: 0.77, color: '#777777', tone: 'grey', delay: 0.31 },
+  { cx: 37.8, cy: 85.1, r: 0.77, color: '#777777', tone: 'grey', delay: 0.43 },
+  { cx: 26.7, cy: 23.8, r: 0.74, color: '#777777', tone: 'grey', delay: 0.11 },
+  { cx: 11.0, cy: 43.9, r: 0.69, color: '#777777', tone: 'grey', delay: 0.25 },
+  { cx: 82.5, cy: 53.6, r: 0.64, color: '#777777', tone: 'grey', delay: 0.37 },
+  { cx: 4.6, cy: 37.0, r: 0.62, color: '#777777', tone: 'grey', delay: 0.13 },
+  { cx: 57.3, cy: 19.7, r: 0.62, color: '#777777', tone: 'grey', delay: 0.27 },
+  { cx: 24.4, cy: 16.7, r: 0.62, color: '#777777', tone: 'grey', delay: 0.39 },
+  { cx: 15.0, cy: 50.4, r: 0.57, color: '#777777', tone: 'grey', delay: 0.17 },
+  { cx: 90.3, cy: 75.7, r: 0.55, color: '#777777', tone: 'grey', delay: 0.35 },
+];
+
+export const FAVICON_PARTICLES = EMBLEM_PARTICLES.filter((p) => p.r >= 1.5);

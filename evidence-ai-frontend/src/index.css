@@ -1,0 +1,699 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-body);
+    letter-spacing: var(--tracking-ui);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: var(--tracking-heading);
+    text-wrap: balance;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    accent-color: var(--brand-solid);
+  }
+
+  select option {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+@layer components {
+  .page-title {
+    font-family: var(--font-display);
+    font-size: var(--text-page);
+    font-weight: var(--weight-extrabold);
+    line-height: var(--leading-page);
+    letter-spacing: var(--tracking-display);
+    color: var(--text-primary);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: var(--text-section);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-section);
+    letter-spacing: var(--tracking-heading);
+    color: var(--text-primary);
+  }
+
+  .page-intro {
+    margin-top: 0.45rem;
+    max-width: 68ch;
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-body);
+    color: var(--text-secondary);
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.125rem, 1.3vw, 1.375rem);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-card);
+    letter-spacing: var(--tracking-card);
+    color: var(--text-primary);
+  }
+
+  .subheading {
+    font-family: var(--font-sans);
+    font-size: var(--text-subheading);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-subheading);
+    letter-spacing: var(--tracking-subheading);
+    color: var(--text-primary);
+  }
+
+  .label-sm {
+    font-family: var(--font-sans);
+    font-size: var(--text-label);
+    font-weight: var(--weight-medium);
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+  }
+
+  .caption {
+    font-family: var(--font-sans);
+    font-size: var(--text-caption);
+    font-weight: var(--weight-regular);
+    line-height: 1.45;
+    color: var(--text-secondary);
+  }
+
+  /* Scoped Bricolage Grotesque for main page content while keeping buttons & navigation in Inter */
+  .font-content,
+  .content-bricolage {
+    font-family: var(--font-content);
+  }
+
+  .content-bricolage :is(h1, h2, h3, h4, h5, h6, .page-title, .section-title, .card-title, .subheading, .page-intro) {
+    font-family: var(--font-content);
+  }
+
+  .content-bricolage :is(button, [role='button']) {
+    font-family: var(--font-sans);
+  }
+
+  .font-mono,
+  .num-tabular {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The ringed dot from the homepage, used wherever the product signs its name */
+  .brand-ring {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border: 1.5px solid #f24f27;
+    border-radius: 50%;
+  }
+
+  .brand-ring::after {
+    content: '';
+    position: absolute;
+    inset: 6.5px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff9c54, #f24f27);
+  }
+
+  [data-theme='light'] .ev-logo-root {
+    --ev-doc: #141414;
+    --ev-wordmark: #141414;
+    --ev-ai: #f25422;
+    --ev-tagline: #6a645c;
+    --ev-particle-light: #6b655d;
+    --ev-particle-grey: #9a948c;
+  }
+
+  .surface-panel {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .surface-elevated {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .surface-muted {
+    background-color: var(--bg-muted);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .surface-interactive {
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+  }
+
+  .surface-interactive:hover {
+    border-color: var(--border-strong);
+  }
+
+  .input-field {
+    background-color: var(--bg-muted);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  }
+
+  .input-field::placeholder {
+    color: var(--text-muted);
+  }
+
+  .input-field:focus {
+    outline: none;
+    background-color: var(--bg-surface);
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+
+  .btn-primary {
+    font-family: var(--font-sans);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-ui);
+    background-color: var(--brand-solid);
+    color: #ffffff;
+    border: 1px solid transparent;
+    transition: background-color 0.18s ease, transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--brand-solid-hover);
+  }
+
+  .btn-secondary {
+    font-family: var(--font-sans);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-ui);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--bg-muted);
+    border-color: var(--border-strong);
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(450%);
+    opacity: 0;
+  }
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 2.6s ease-in-out infinite;
+}
+
+/* =========================================================================
+   AI ASSISTANT SIDEBAR ITEM — PREMIUM SUBTLE MOTION & EMBER GLOW
+   Scoped exclusively to .nav-ai-assistant in Sidebar.jsx
+   Uses box-shadow ring instead of border so layout box size stays identical.
+   ========================================================================= */
+
+:root,
+[data-theme='dark'] {
+  --ai-glow-idle: rgba(255, 87, 40, 0.13);
+  --ai-glow-hover: rgba(255, 87, 40, 0.28);
+  --ai-glow-active: rgba(255, 87, 40, 0.22);
+  --ai-border-idle: rgba(255, 87, 40, 0.18);
+  --ai-border-hover: rgba(255, 121, 56, 0.42);
+  --ai-border-active: rgba(255, 87, 40, 0.32);
+  --ai-bg-idle: linear-gradient(
+    115deg,
+    rgba(255, 87, 40, 0.08) 0%,
+    rgba(255, 121, 56, 0.02) 55%,
+    rgba(229, 73, 28, 0.065) 100%
+  );
+  --ai-bg-hover: linear-gradient(
+    115deg,
+    rgba(255, 87, 40, 0.14) 0%,
+    rgba(30, 22, 19, 0.92) 52%,
+    rgba(255, 121, 56, 0.13) 100%
+  );
+  --ai-bg-active: linear-gradient(
+    115deg,
+    rgba(255, 87, 40, 0.18) 0%,
+    rgba(29, 20, 17, 0.96) 46%,
+    rgba(255, 121, 56, 0.14) 100%
+  );
+  --ai-sheen: linear-gradient(
+    108deg,
+    transparent 24%,
+    rgba(255, 152, 96, 0.18) 48%,
+    rgba(255, 87, 40, 0.12) 56%,
+    transparent 74%
+  );
+  --ai-indicator-glow: rgba(255, 87, 40, 0.65);
+  --ai-icon-glow: rgba(255, 108, 58, 0.58);
+  --ai-sparkle-dot: #ff9c66;
+}
+
+[data-theme='light'] {
+  --ai-glow-idle: rgba(217, 65, 25, 0.09);
+  --ai-glow-hover: rgba(217, 65, 25, 0.21);
+  --ai-glow-active: rgba(217, 65, 25, 0.17);
+  --ai-border-idle: rgba(217, 65, 25, 0.15);
+  --ai-border-hover: rgba(217, 65, 25, 0.34);
+  --ai-border-active: rgba(217, 65, 25, 0.25);
+  --ai-bg-idle: linear-gradient(
+    115deg,
+    rgba(217, 65, 25, 0.05) 0%,
+    rgba(224, 77, 31, 0.015) 55%,
+    rgba(232, 122, 66, 0.045) 100%
+  );
+  --ai-bg-hover: linear-gradient(
+    115deg,
+    rgba(217, 65, 25, 0.095) 0%,
+    rgba(248, 242, 236, 0.94) 52%,
+    rgba(232, 122, 66, 0.09) 100%
+  );
+  --ai-bg-active: linear-gradient(
+    115deg,
+    rgba(217, 65, 25, 0.12) 0%,
+    rgba(248, 241, 234, 0.98) 46%,
+    rgba(232, 122, 66, 0.095) 100%
+  );
+  --ai-sheen: linear-gradient(
+    108deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.72) 48%,
+    rgba(255, 160, 114, 0.26) 56%,
+    transparent 74%
+  );
+  --ai-indicator-glow: rgba(217, 65, 25, 0.48);
+  --ai-icon-glow: rgba(217, 65, 25, 0.36);
+  --ai-sparkle-dot: #e04d1f;
+}
+
+.nav-ai-assistant {
+  background-image: var(--ai-bg-idle);
+  box-shadow:
+    inset 0 0 0 1px var(--ai-border-idle),
+    0 2px 10px -3px var(--ai-glow-idle);
+  transition:
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-image 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Soft breathing glow aura on a separate layer so :hover box-shadow always transitions cleanly */
+.nav-ai-assistant::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 14px -2px var(--ai-glow-active);
+  opacity: 0.35;
+  animation: aiAuraBreath 4.8s ease-in-out infinite;
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-ai-assistant:hover {
+  background-image: var(--ai-bg-hover);
+  box-shadow:
+    inset 0 0 0 1px var(--ai-border-hover),
+    0 4px 16px -3px var(--ai-glow-hover),
+    0 0 10px -3px var(--ai-glow-hover);
+}
+
+.nav-ai-assistant:hover::before {
+  opacity: 0.9;
+}
+
+.nav-ai-assistant--active {
+  background-image: none;
+  box-shadow:
+    inset 0 0 0 1px var(--ai-border-active),
+    0 3px 14px -3px var(--ai-glow-active);
+}
+
+.nav-ai-assistant--active::before {
+  box-shadow: 0 0 16px -2px var(--ai-glow-hover);
+  opacity: 0.55;
+  animation-duration: 4.2s;
+}
+
+.nav-ai-assistant--active:hover {
+  box-shadow:
+    inset 0 0 0 1px var(--ai-border-hover),
+    0 5px 18px -3px var(--ai-glow-hover),
+    0 0 12px -3px var(--ai-glow-hover);
+}
+
+.nav-ai-assistant--active:hover::before {
+  opacity: 1;
+}
+
+.nav-ai-active-bg {
+  background-image: var(--ai-bg-active);
+  background-size: 200% 200%;
+  animation: aiGradientShift 7s ease-in-out infinite;
+}
+
+.nav-ai-indicator {
+  z-index: 2;
+  box-shadow:
+    0 0 8px 0 var(--ai-indicator-glow),
+    0 0 2px 0 var(--ai-indicator-glow);
+  animation: aiIndicatorPulse 3.2s ease-in-out infinite;
+}
+
+/* Clipped sheen layer so outer glow box-shadow stays unclipped */
+.nav-ai-fx-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.nav-ai-sheen {
+  position: absolute;
+  inset: -20% -60%;
+  background-image: var(--ai-sheen);
+  transform: translateX(-115%);
+  animation: aiLightSweep 7.2s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+}
+
+.nav-ai-assistant:hover .nav-ai-sheen {
+  animation-duration: 3.6s;
+}
+
+/* Tiny occasional micro-sparkle glint in the top-right corner */
+.nav-ai-micro-sparkle {
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.4) rotate(0deg);
+  animation: aiMicroGlint 6.4s ease-in-out infinite;
+}
+
+.nav-ai-micro-sparkle::before,
+.nav-ai-micro-sparkle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 9999px;
+  background-color: var(--ai-sparkle-dot);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 5px var(--ai-icon-glow);
+}
+
+.nav-ai-micro-sparkle::before {
+  width: 7px;
+  height: 1.5px;
+}
+
+.nav-ai-micro-sparkle::after {
+  width: 1.5px;
+  height: 7px;
+}
+
+/* Icon wrapper handles subtle float; inner SVG handles hover scale without conflict */
+.nav-ai-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand);
+  filter: drop-shadow(0 0 4px var(--ai-glow-idle));
+  transition:
+    filter 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms ease;
+  animation: aiIconFloat 4.2s ease-in-out infinite;
+}
+
+.nav-ai-assistant--active .nav-ai-icon-wrap {
+  filter: drop-shadow(0 0 5px var(--ai-icon-glow));
+}
+
+.nav-ai-assistant:hover .nav-ai-icon-wrap {
+  filter: drop-shadow(0 0 7px var(--ai-icon-glow));
+}
+
+.nav-ai-sparkle-icon {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
+
+.nav-ai-assistant:hover .nav-ai-sparkle-icon {
+  transform: scale(1.13);
+}
+
+/* Sparkle SVG parts (Lucide Sparkles: 24x24 viewBox) */
+.nav-ai-sparkle-icon path:nth-of-type(1) {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  animation: aiStarPulse 3.6s ease-in-out infinite;
+}
+
+.nav-ai-sparkle-icon path:nth-of-type(2),
+.nav-ai-sparkle-icon path:nth-of-type(3) {
+  transform-box: view-box;
+  transform-origin: 20px 4px;
+  animation: aiCrossTwinkle 3.2s ease-in-out infinite;
+}
+
+.nav-ai-sparkle-icon circle {
+  transform-box: view-box;
+  transform-origin: 4px 20px;
+  animation: aiDotTwinkle 2.8s ease-in-out infinite 0.7s;
+}
+
+.nav-ai-assistant:hover .nav-ai-sparkle-icon path:nth-of-type(2),
+.nav-ai-assistant:hover .nav-ai-sparkle-icon path:nth-of-type(3) {
+  animation-duration: 1.8s;
+}
+
+.nav-ai-assistant:hover .nav-ai-sparkle-icon circle {
+  animation-duration: 1.6s;
+}
+
+@keyframes aiAuraBreath {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes aiGradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes aiIndicatorPulse {
+  0%,
+  100% {
+    opacity: 0.92;
+    box-shadow:
+      0 0 6px 0 var(--ai-indicator-glow),
+      0 0 2px 0 var(--ai-indicator-glow);
+  }
+  50% {
+    opacity: 1;
+    box-shadow:
+      0 0 10px 1px var(--ai-indicator-glow),
+      0 0 3px 0 var(--ai-indicator-glow);
+  }
+}
+
+@keyframes aiLightSweep {
+  0%,
+  68% {
+    transform: translateX(-115%);
+    opacity: 0;
+  }
+  74% {
+    opacity: 1;
+  }
+  94% {
+    transform: translateX(115%);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+@keyframes aiMicroGlint {
+  0%,
+  62%,
+  100% {
+    opacity: 0;
+    transform: scale(0.35) rotate(0deg);
+  }
+  72% {
+    opacity: 0.9;
+    transform: scale(1) rotate(45deg);
+  }
+  80% {
+    opacity: 0.55;
+    transform: scale(0.75) rotate(90deg);
+  }
+  88% {
+    opacity: 0;
+    transform: scale(0.3) rotate(120deg);
+  }
+}
+
+@keyframes aiIconFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-1.25px);
+  }
+}
+
+@keyframes aiStarPulse {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.06) rotate(4deg);
+    opacity: 0.88;
+  }
+}
+
+@keyframes aiCrossTwinkle {
+  0%,
+  100% {
+    transform: scale(0.95) rotate(0deg);
+    opacity: 0.85;
+  }
+  35% {
+    transform: scale(1.22) rotate(18deg);
+    opacity: 1;
+  }
+  65% {
+    transform: scale(0.68) rotate(36deg);
+    opacity: 0.45;
+  }
+}
+
+@keyframes aiDotTwinkle {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(0.5);
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan-sweep,
+  .nav-ai-assistant,
+  .nav-ai-assistant::before,
+  .nav-ai-assistant--active,
+  .nav-ai-active-bg,
+  .nav-ai-indicator,
+  .nav-ai-sheen,
+  .nav-ai-micro-sparkle,
+  .nav-ai-icon-wrap,
+  .nav-ai-sparkle-icon path,
+  .nav-ai-sparkle-icon circle {
+    animation: none !important;
+  }
+
+  .nav-ai-sheen,
+  .nav-ai-micro-sparkle {
+    display: none;
+  }
+
+  .nav-ai-assistant,
+  .nav-ai-assistant::before,
+  .nav-ai-icon-wrap,
+  .nav-ai-sparkle-icon {
+    transition: none !important;
+  }
+}

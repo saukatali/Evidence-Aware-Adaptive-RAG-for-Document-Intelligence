@@ -1,0 +1,885 @@
+<!-- Intro veil overlay is unified and rendered by EvidenceAILoader in LoadingContext -->
+  <!-- Persistent WebGL particle canvas + atmospheric layers -->
+  <div id="ambient-glow" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div id="cursor-spotlight" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Fixed Minimal Navigation -->
+  <nav id="navbar" aria-label="Primary">
+    <a class="brand brand--navbar" href="#hero" aria-label="EvidenceAI home">
+      <svg class="brand-svg brand-logo-img eagle-svg eagle-svg--flying" viewBox="0 0 120 100" width="44" height="44" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="evNavEwBack" x1="15%" y1="95%" x2="88%" y2="5%">
+            <stop offset="0%" stop-color="#8A1706"/>
+            <stop offset="48%" stop-color="#C82E12"/>
+            <stop offset="86%" stop-color="#EA4E1A"/>
+            <stop offset="100%" stop-color="#FF9624"/>
+          </linearGradient>
+          <linearGradient id="evNavEwTail" x1="92%" y1="8%" x2="8%" y2="95%">
+            <stop offset="0%" stop-color="#9E1D08"/>
+            <stop offset="44%" stop-color="#DF3E16"/>
+            <stop offset="80%" stop-color="#FF841A"/>
+            <stop offset="100%" stop-color="#FFC82C"/>
+          </linearGradient>
+          <linearGradient id="evNavEwBody" x1="5%" y1="82%" x2="96%" y2="18%">
+            <stop offset="0%" stop-color="#9E1D08"/>
+            <stop offset="40%" stop-color="#D93814"/>
+            <stop offset="78%" stop-color="#F25422"/>
+            <stop offset="100%" stop-color="#FF8A1E"/>
+          </linearGradient>
+          <linearGradient id="evNavEwHead" x1="0%" y1="75%" x2="100%" y2="20%">
+            <stop offset="0%" stop-color="#F25422"/>
+            <stop offset="34%" stop-color="#FF8A1E"/>
+            <stop offset="76%" stop-color="#FFC82C"/>
+            <stop offset="100%" stop-color="#FFE374"/>
+          </linearGradient>
+          <linearGradient id="evNavEwFront" x1="92%" y1="95%" x2="6%" y2="4%">
+            <stop offset="0%" stop-color="#B8240C"/>
+            <stop offset="32%" stop-color="#F25422"/>
+            <stop offset="72%" stop-color="#FF841A"/>
+            <stop offset="100%" stop-color="#FFC82C"/>
+          </linearGradient>
+          <linearGradient id="evNavEwCovert" x1="95%" y1="92%" x2="10%" y2="6%">
+            <stop offset="0%" stop-color="#E64618"/>
+            <stop offset="50%" stop-color="#FF8A1E"/>
+            <stop offset="100%" stop-color="#FFE068"/>
+          </linearGradient>
+        </defs>
+        <g class="eagle-lift">
+          <g class="eagle-wing-back">
+            <path d="M55 46 C54 32 61 18 76 6 C81 2.2 85.5 2.4 87.5 5 C81.5 10.6 77.5 16.5 75.5 22.2 C81.2 16.8 87.2 13 92.2 12 C84.8 18.8 79 26.2 76.2 32.5 C80.2 29.6 84.5 27.6 88 27.2 C79.8 34 73.2 41 67.5 47 Z" fill="url(#evNavEwBack)"/>
+            <path d="M55 46 C52 33 54 20 62 10 C61 20 60 32 60 44 Z" fill="#8C1705"/>
+            <path d="M62 44 C64 30 71 16 84.5 5.2 C81 13.5 75.5 26 68.5 42 Z" fill="#FF9E26" opacity="0.52"/>
+          </g>
+          <g class="eagle-tail">
+            <path d="M48 56 C35 61 22 68 10 77 C23 74 36 68 49 61 Z" fill="#9E1D08"/>
+            <path d="M50 58 C37 64 25 73 15 84 C30 78 42 70 53 62 Z" fill="url(#evNavEwTail)"/>
+            <path d="M52 60 C42 68 33 77 24 88 C38 80 48 71 56 62 Z" fill="url(#evNavEwTail)"/>
+            <path d="M51 59 C42 68 34 76 26 85.5 C36 77 45 68 53.5 60 Z" fill="#FFD148" opacity="0.55"/>
+          </g>
+          <g class="eagle-body">
+            <path d="M44 58 C51 46 63 39 76 39 C81 35 87 32.2 94.5 31.8 C101 31.5 106.5 34 109.5 37.8 C112 40.5 113.2 43.2 113.2 45.2 C110.2 42 106.4 40.4 102.2 40.6 C99.5 40.8 97 41.8 95 43.4 C93.2 48.2 89.2 53.5 82.8 58 C74.5 64 62.5 67 51.5 63.8 C48 62.8 45.5 60.8 44 58 Z" fill="url(#evNavEwBody)"/>
+            <path d="M46 59 C54 64.5 65 65.5 76 61.2 C84.5 57.8 90.8 51.6 94 45 C88 51.2 80.5 56 71.2 58.6 C61.5 61.2 52.8 61 46 59 Z" fill="#8A1706" opacity="0.8"/>
+            <path d="M72 41.5 C77 35 85 31.8 94.5 31.8 C101 31.5 106.5 34 109.5 37.8 C104.5 38.2 99.8 39.2 95.8 41.4 C93.6 43.6 90.8 45.4 87.6 46.2 C89.2 44.2 89.8 42.6 89.4 41.6 C85.8 43.8 82 44.8 78.2 44.8 C80.2 43.1 81 41.8 80.8 40.8 C78 42 74.8 42.2 72 41.5 Z" fill="url(#evNavEwHead)"/>
+            <path d="M77 37.8 C83.5 33.4 91.5 31.8 99.2 32.6 C106.5 33.4 111.6 37.6 113.2 45.2 C110.2 41.2 105.8 38.6 99.5 37.8 C92 36.8 84 37.2 77 37.8 Z" fill="#FFE27A" opacity="0.84"/>
+            <path d="M98.5 41.4 C102.5 39.6 106.8 39.6 110.6 41.6 C106.8 41.2 102.8 41.5 98.5 41.4 Z" fill="#6E1304"/>
+            <path d="M92.5 36 C95.6 34.4 99.2 34.8 101 36.4 C98.2 36.8 95 36.9 92.5 36 Z" fill="#5A1003"/>
+            <path d="M91.5 35.1 C94.8 33.3 98.8 33.4 101.6 35.2" stroke="#FFE890" stroke-width="0.7" stroke-linecap="round" opacity="0.85"/>
+          </g>
+          <g class="eagle-wing-front">
+            <path d="M65 50 C55 34 39 19 18 9 C13 6.5 9 4.8 6 4 C14 14 23 26 30 37 C23 36 16 36 12 37 C21 43 32 48 44 52 C35 51 26 50 19 49 C32 54 46 56 59 54 C62 53 64 51.8 65 50 Z" fill="#B8240C"/>
+            <path d="M63 49 C49 30 31 15 6 4 C23 16 40 31 54 48 Z" fill="url(#evNavEwFront)"/>
+            <path d="M61 49 C45 33 26 20 5 13 C23 23 40 36 53 49 Z" fill="url(#evNavEwFront)"/>
+            <path d="M60 50 C43 39 25 30 8 25 C24 33 41 42 54 51 Z" fill="url(#evNavEwFront)"/>
+            <path d="M59 51 C43 44 27 38 12 37 C28 43 43 49 55 53 Z" fill="#D93814"/>
+            <path d="M66 50 C58 34 42 18 18 8 C13 5.8 9.2 4.5 6 4 C22 14 38 29 49 45.5 C53.8 52 60 53.2 66 50 Z" fill="url(#evNavEwCovert)"/>
+            <path d="M62 50 C50 39 36 29 22 21 C34 31 45 41 55 50.5 C57.8 52 60 52 62 50 Z" fill="#C82E12" opacity="0.52"/>
+            <path d="M65 48.5 C56 32.5 40 17 17.5 7.5 C13.2 5.6 9.2 4.5 6 4 C21.5 12 38 25 53 41.5 C57.8 46.8 61.8 49.2 65 48.5 Z" fill="#FFE682" opacity="0.76"/>
+          </g>
+        </g>
+      </svg>
+      <span class="brand-wordmark">Evidence<span class="brand-ai">AI</span></span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="#platform" data-nav="platform">Platform</a>
+      <a href="#architecture" data-nav="architecture">Architecture</a>
+      <a href="#evidence" data-nav="evidence">Intelligence</a>
+      <a href="#workspace" data-nav="workspace">Features</a>
+      <a class="nav-mobile-only" href="/login">Sign In</a>
+    </div>
+    <div class="nav-right">
+      <a class="nav-signin" href="/login">Sign In</a>
+      <a class="btn-primary sm magnetic" href="/login">Get Started <span class="arrow">→</span></a>
+      <button id="burger" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ================= 01. HERO ================= -->
+    <section id="hero" data-form="0" data-name="Intro">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow hero-eyebrow">Evidence-Aware Document Intelligence</span>
+          <h1 class="hero-title sp">Intelligence That Understands<br><em>Every</em> Document.</h1>
+          <p class="hero-desc">An adaptive document intelligence platform that transforms complex documents into
+            trustworthy, source-grounded answers.</p>
+          <p class="hero-desc-sub">Every response connects generated answers to traceable document evidence.</p>
+          <div class="hero-ctas">
+            <a class="btn-primary hero-btn-primary magnetic" href="/login">Get Started <span
+                class="arrow">→</span></a>
+            <a class="btn-ghost hero-btn-secondary magnetic" href="#platform">See the Platform <span
+                class="arrow">→</span></a>
+            <div class="hero-micro-links">
+              <a class="btn-text-arrow" href="#architecture">How it works ↓</a>
+              <a class="btn-text-arrow" href="#workspace">Explore features</a>
+            </div>
+          </div>
+          <p class="hero-signature">EvidenceAI doesn't just answer. <em>It proves.</em></p>
+        </div>
+
+        <!-- BinaryAI-style Interactive Task Execution Panel -->
+        <div class="task-card-stage">
+          <aside class="task-card" id="hero-task-card" aria-label="Illustrative document intelligence task execution">
+            <div class="tc-spotlight" aria-hidden="true"></div>
+            <div class="tc-head">
+              <span class="tc-brand-label">EvidenceAI · Task</span>
+              <div class="tc-head-right">
+                <span class="tc-status" id="hero-status"><i class="s-dot"></i><span>Ready</span></span>
+                <button class="tc-replay" id="hero-replay" type="button" title="Replay execution walkthrough"
+                  aria-label="Replay walkthrough">↻ Replay</button>
+              </div>
+            </div>
+
+            <div class="tc-body">
+              <div class="tc-label">User</div>
+              <div class="tc-query">
+                <span id="hero-query-text">Analyse the uploaded policy and identify eligibility requirements, exceptions
+                  and supporting evidence.</span><span class="tc-caret" id="hero-caret" aria-hidden="true"></span>
+              </div>
+
+              <div class="tc-label" style="margin-top:18px">EvidenceAI</div>
+              <ul class="tc-steps" id="hero-steps" aria-live="polite"></ul>
+
+              <div class="tc-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+                id="hero-pbar-wrap"><i id="hero-pbar"></i></div>
+
+              <!-- BinaryAI-matched spacious 2x2 Metrics Grid + Output Strip (Demo Data) -->
+              <div class="tc-summary" id="hero-metrics">
+                <div class="tc-metrics-grid">
+                  <div class="tc-metric"><strong id="hm-docs">00</strong><span>Documents Read</span></div>
+                  <div class="tc-metric"><strong id="hm-passages">00</strong><span>Passages Retrieved</span></div>
+                  <div class="tc-metric"><strong id="hm-cites">00</strong><span>Citations Verified</span></div>
+                  <div class="tc-metric tc-metric-accent">
+                    <span class="tc-accent-note">Demo run</span>
+                  </div>
+                </div>
+
+                <div class="tc-answer" id="hero-answer">
+                  <div class="tc-output-head">
+                    <div>
+                      <span class="tc-out-label">Output</span>
+                      <div class="src-file" id="hero-src-file">evidence_analysis_summary</div>
+                    </div>
+                    <div class="tc-cite-row" aria-label="Inspect demo citations">
+                      <button class="cite-btn" type="button" data-hero-cite="0"
+                        aria-label="Inspect citation 1">1</button>
+                      <button class="cite-btn" type="button" data-hero-cite="1"
+                        aria-label="Inspect citation 2">2</button>
+                      <button class="cite-btn" type="button" data-hero-cite="2"
+                        aria-label="Inspect citation 3">3</button>
+                    </div>
+                  </div>
+                  <div class="src-quote" id="hero-src-quote">Click [1], [2], or [3] to inspect the supporting policy
+                    passage.</div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="hero-footnote">Illustrative example · not a live session</div>
+    </section>
+
+    <!-- ================= 02. THE PROBLEM (Cream Contrast Band) ================= -->
+    <section id="problem" data-form="1" data-name="The Problem">
+      <div class="wrap">
+        <div class="problem-grid">
+          <div class="reveal">
+            <span class="eyebrow">Why Search Falls Short</span>
+            <h2 class="sp" style="margin-top:20px">Not Another Search Box. A System That <em>Shows Its Work.</em></h2>
+            <p class="lead">Keyword search returns file matches without context, while standard chat produces fluent
+              sentences with no audit trail. Neither shows which page backed a claim — or when evidence is missing.</p>
+          </div>
+          <div class="compare-cols reveal">
+            <div class="compare-col old">
+              <div class="compare-col-title">Traditional Search &amp; Chat</div>
+              <ul>
+                <li>One retrieval strategy for every question</li>
+                <li>Confident prose without page numbers</li>
+                <li>Manual copy-paste fact-checking across PDFs</li>
+                <li>No distinction between cited &amp; guessed claims</li>
+                <li>Opaque black-box context selection</li>
+              </ul>
+            </div>
+            <div class="compare-col new">
+              <div class="compare-col-title">Evidence-Aware Adaptive RAG</div>
+              <ul>
+                <li>Chooses the retrieval path per query intent</li>
+                <li>Attaches document, page &amp; passage markers</li>
+                <li>Cross-checks statements against retrieved spans</li>
+                <li>Flags unsupported claims openly instead of hiding</li>
+                <li>Full inspectable trace from query to source</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="problem-manifesto sp">From asking a model for an answer → to <em>having it prove every claim.</em></p>
+      </div>
+    </section>
+
+    <!-- ================= 03. PLATFORM / UNDERSTANDING (Circular Field) ================= -->
+    <section id="platform" data-form="2" data-name="Platform">
+      <div class="wrap platform-grid">
+        <div class="sticky-col reveal">
+          <span class="eyebrow">Intelligent Document Understanding</span>
+          <h2 class="sp" style="margin-top:20px">One Engine Between Your Documents and the <em>Answer.</em></h2>
+          <p class="lead">EvidenceAI coordinates every stage behind grounded answers: clean ingestion, page-aware
+            chunking, adaptive retrieval, and claim-level verification inside a single workspace.</p>
+          <div class="chip-row">
+            <span class="chip">Ingestion</span>
+            <span class="chip">Page Structure</span>
+            <span class="chip">Semantic Chunking</span>
+            <span class="chip">Vector Index</span>
+            <span class="chip">Hybrid Retrieval</span>
+            <span class="chip">Evidence Trail</span>
+          </div>
+        </div>
+
+        <div class="stage-stack" id="platform-stages">
+          <div class="stage-card active" tabindex="0" role="button" data-stage="0">
+            <span class="num">01</span>
+            <div>
+              <h3>Document Ingestion</h3>
+              <p>Uploaded files pass browser-side format and size checks (PDF, DOCX, TXT, and MD up to 25 MB).
+                Plain-text and Markdown files index directly in the live browser preview below.</p>
+              <div class="stage-preview">
+                <span class="chunk-tag"><b>FILE</b> Employee_Policy.pdf</span>
+                <span class="chunk-tag"><b>TYPE</b> Validated</span>
+                <span class="chunk-tag"><b>LIMIT</b> ≤ 25 MB</span>
+              </div>
+            </div>
+          </div>
+          <div class="stage-card" tabindex="0" role="button" data-stage="1">
+            <span class="num">02</span>
+            <div>
+              <h3>Layout &amp; Text Extraction</h3>
+              <p>Preserves reading order, headings, section identifiers, and page boundaries so downstream passages
+                never lose where they came from inside a multi-page report.</p>
+              <div class="stage-preview">
+                <span class="chunk-tag"><b>p.04</b> §2.1 Eligibility</span>
+                <span class="chunk-tag"><b>p.05</b> §2.4 Onboarding</span>
+                <span class="chunk-tag"><b>META</b> Page Retained</span>
+              </div>
+            </div>
+          </div>
+          <div class="stage-card" tabindex="0" role="button" data-stage="2">
+            <span class="num">03</span>
+            <div>
+              <h3>Intelligent Chunking</h3>
+              <p>Documents are segmented into overlapping, context-complete passages — keeping definitions, qualifiers,
+                and exceptions intact instead of slicing mid-sentence.</p>
+              <div class="stage-preview">
+                <span class="chunk-tag"><b>CHUNK 01</b> Service Requirement</span>
+                <span class="chunk-tag"><b>CHUNK 02</b> Contractor Clause</span>
+                <span class="chunk-tag"><b>OVERLAP</b> Context Window</span>
+              </div>
+            </div>
+          </div>
+          <div class="stage-card" tabindex="0" role="button" data-stage="3">
+            <span class="num">04</span>
+            <div>
+              <h3>Semantic Understanding</h3>
+              <p>Passages are indexed by meaning and exact terms so retrieval locates relevant passages quickly while
+                preserving page numbers and source references.</p>
+              <div class="stage-preview">
+                <span class="chunk-tag"><b>INDEX</b> Vectors + Keywords</span>
+                <span class="chunk-tag"><b>TRACE</b> Source Pointer Kept</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04. ADAPTIVE RAG ARCHITECTURE ================= -->
+    <section id="architecture" class="section-divider" data-form="3" data-name="Architecture">
+      <div class="wrap">
+        <div class="arch-grid">
+          <div class="reveal">
+            <span class="eyebrow">Adaptive RAG Architecture</span>
+            <span class="status-pill"><i class="dot"></i><span>8-Stage Grounded Pipeline</span></span>
+            <h2 class="sp" style="margin-top:20px">Eight Stages. One <em>Grounded Pipeline.</em></h2>
+            <p class="lead">Select any stage in the diagram or timeline to inspect how raw documents transform into
+              evidence-verified answers.</p>
+
+            <div class="arch-detail" id="arch-detail" aria-live="polite">
+              <span class="mono" id="arch-stage-label">Stage 01 / 08</span>
+              <h3 id="arch-stage-title">Document Ingestion</h3>
+              <p id="arch-stage-desc">Accepts structured and unstructured files into the document library with format
+                verification and metadata tagging before parsing begins.</p>
+              <div class="arch-kv">
+                <div><span>Input</span><b id="arch-stage-in">PDF, DOCX, TXT, MD</b></div>
+                <div><span>Output</span><b id="arch-stage-out">Validated Document Record</b></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Hierarchical SVG Diagram (BinaryAI frame_24s inspiration) -->
+          <div class="diagram-frame reveal" aria-label="Interactive Adaptive RAG architecture diagram">
+            <svg viewBox="0 0 640 430" id="arch-svg" role="img" aria-label="8-stage RAG pipeline diagram">
+              <!-- Animated connector lines -->
+              <path id="ap-0" class="svg-link active" d="M320 58 L320 88" data-link="0,1" />
+              <path id="ap-1" class="svg-link active" d="M320 134 L320 166" data-link="1,2" />
+              <path id="ap-2" class="svg-link active" d="M320 212 L320 236 L112 236 L112 260" data-link="2,3" />
+              <path id="ap-3" class="svg-link active" d="M320 212 L320 260" data-link="2,4" />
+              <path id="ap-4" class="svg-link active" d="M320 212 L320 236 L528 236 L528 260" data-link="2,5" />
+              <path id="ap-5" class="svg-link active" d="M112 310 L112 332 L320 332 L320 356" data-link="3,6" />
+              <path id="ap-6" class="svg-link active" d="M320 310 L320 356" data-link="4,6" />
+              <path id="ap-7" class="svg-link active" d="M528 310 L528 332 L320 332 L320 356" data-link="5,6" />
+              <path id="ap-8" class="svg-link active" d="M320 402 L320 410" data-link="6,7" />
+
+              <!-- Flowing particle streams along RAG pipeline connections -->
+              <g class="flow-pulses" aria-hidden="true">
+                <circle r="3" class="flow-pulse" data-pulse-link="0,1">
+                  <animateMotion dur="1.7s" repeatCount="indefinite" begin="0s">
+                    <mpath href="#ap-0" />
+                  </animateMotion>
+                </circle>
+                <circle r="3" class="flow-pulse" data-pulse-link="1,2">
+                  <animateMotion dur="1.8s" repeatCount="indefinite" begin="0.3s">
+                    <mpath href="#ap-1" />
+                  </animateMotion>
+                </circle>
+                <circle r="3" class="flow-pulse" data-pulse-link="2,3">
+                  <animateMotion dur="2.6s" repeatCount="indefinite" begin="0.1s">
+                    <mpath href="#ap-2" />
+                  </animateMotion>
+                </circle>
+                <circle r="3" class="flow-pulse" data-pulse-link="2,4">
+                  <animateMotion dur="1.9s" repeatCount="indefinite" begin="0.5s">
+                    <mpath href="#ap-3" />
+                  </animateMotion>
+                </circle>
+                <circle r="3" class="flow-pulse" data-pulse-link="2,5">
+                  <animateMotion dur="2.6s" repeatCount="indefinite" begin="0.8s">
+                    <mpath href="#ap-4" />
+                  </animateMotion>
+                </circle>
+                <circle r="3" class="flow-pulse" data-pulse-link="3,6">
+                  <animateMotion dur="2.6s" repeatCount="indefinite" begin="0.4s">
+                    <mpath href="#ap-5" />
+                  </animateMotion>
+                </circle>
+                <circle r="3" class="flow-pulse" data-pulse-link="4,6">
+                  <animateMotion dur="1.9s" repeatCount="indefinite" begin="0.7s">
+                    <mpath href="#ap-6" />
+                  </animateMotion>
+                </circle>
+                <circle r="3" class="flow-pulse" data-pulse-link="5,6">
+                  <animateMotion dur="2.6s" repeatCount="indefinite" begin="1.1s">
+                    <mpath href="#ap-7" />
+                  </animateMotion>
+                </circle>
+                <circle r="2.6" class="flow-pulse" data-pulse-link="6,7">
+                  <animateMotion dur="1.3s" repeatCount="indefinite" begin="0.2s">
+                    <mpath href="#ap-8" />
+                  </animateMotion>
+                </circle>
+              </g>
+
+              <!-- Row 1: Ingestion -->
+              <g class="svg-node active" data-arch="0" tabindex="0">
+                <rect x="200" y="14" width="240" height="44" rx="8" />
+                <text class="n-title" x="320" y="34" text-anchor="middle">01 · DOCUMENT INGESTION</text>
+                <text class="n-sub" x="320" y="48" text-anchor="middle">UPLOAD &amp; VALIDATE</text>
+              </g>
+              <!-- Row 2: Text Extraction -->
+              <g class="svg-node" data-arch="1" tabindex="0">
+                <rect x="190" y="88" width="260" height="46" rx="8" />
+                <text class="n-title" x="320" y="109" text-anchor="middle">02 · TEXT EXTRACTION</text>
+                <text class="n-sub" x="320" y="123" text-anchor="middle">LAYOUT · HEADINGS · PAGES</text>
+              </g>
+              <!-- Row 3: Chunking -->
+              <g class="svg-node" data-arch="2" tabindex="0">
+                <rect x="180" y="166" width="280" height="46" rx="8" />
+                <text class="n-title" x="320" y="187" text-anchor="middle">03 · INTELLIGENT CHUNKING</text>
+                <text class="n-sub" x="320" y="201" text-anchor="middle">OVERLAPPING SOURCE WINDOWS</text>
+              </g>
+              <!-- Row 4: Embed | Retrieve | Rank -->
+              <g class="svg-node" data-arch="3" tabindex="0">
+                <rect x="24" y="260" width="176" height="50" rx="8" />
+                <text class="n-title" x="112" y="282" text-anchor="middle">04 · EMBEDDINGS</text>
+                <text class="n-sub" x="112" y="297" text-anchor="middle">SEMANTIC VECTORS</text>
+              </g>
+              <g class="svg-node" data-arch="4" tabindex="0">
+                <rect x="232" y="260" width="176" height="50" rx="8" />
+                <text class="n-title" x="320" y="282" text-anchor="middle">05 · RETRIEVAL</text>
+                <text class="n-sub" x="320" y="297" text-anchor="middle">ADAPTIVE VECTOR SEARCH</text>
+              </g>
+              <g class="svg-node" data-arch="5" tabindex="0">
+                <rect x="440" y="260" width="176" height="50" rx="8" />
+                <text class="n-title" x="528" y="282" text-anchor="middle">06 · RANKING</text>
+                <text class="n-sub" x="528" y="297" text-anchor="middle">CONTEXTUAL RERANKER</text>
+              </g>
+              <!-- Row 5: Reasoning -->
+              <g class="svg-node" data-arch="6" tabindex="0">
+                <rect x="170" y="356" width="300" height="46" rx="8" />
+                <text class="n-title" x="320" y="377" text-anchor="middle">07 · LLM REASONING &amp; SYNTHESIS</text>
+                <text class="n-sub" x="320" y="391" text-anchor="middle">CONSTRAINED TO CONTEXT</text>
+              </g>
+              <!-- Bottom Strip: Grounded Output -->
+              <g class="svg-node" data-arch="7" tabindex="0">
+                <rect x="74" y="410" width="492" height="18" rx="4"
+                  style="stroke-dasharray:4 4;stroke:rgba(242,79,39,0.55)" />
+                <text class="n-sub arch-out-full" x="320" y="422" text-anchor="middle" style="fill:var(--or-amber)">08 ·
+                  EVIDENCE-GROUNDED RESPONSE · CITATIONS · PROVENANCE · VERIFICATION</text>
+                <text class="n-title arch-out-short" x="320" y="424" text-anchor="middle">08 · GROUNDED RESPONSE</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 8-Stage Horizontal Scrubbed Timeline -->
+        <div class="pipeline-rail" id="pipeline-rail">
+          <div class="pipeline-track"><i id="pipeline-bar"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05. ADAPTIVE ROUTING (Double Helix!) ================= -->
+    <section id="routing" class="section-divider" data-form="4" data-name="Adaptive Routing">
+      <div class="wrap routing-grid">
+        <div class="reveal">
+          <span class="eyebrow">Intelligent Retrieval Routing</span>
+          <span class="status-pill"><i class="dot"></i><span>Illustrative Design</span></span>
+          <h2 class="sp" style="margin-top:20px">The Right Path for Every <em>Question.</em></h2>
+          <p class="lead">Most systems run the same fixed search on every prompt. An adaptive router inspects question
+            complexity first — sending direct lookups through one lean pass, while escalating comparisons and synthesis
+            to multi-document retrieval and verification.</p>
+
+          <div class="route-tabs" id="route-tabs" role="tablist" aria-label="Retrieval scenarios"></div>
+
+          <div class="route-summary" aria-live="polite">
+            <span class="mono" style="font-size:9.5px;color:var(--or)" id="route-mode-label">Pathway · Direct
+              Lookup</span>
+            <p style="margin:6px 0 0;font-size:13.5px;color:var(--iv-soft)" id="route-desc">Single targeted semantic
+              lookup for factual questions answered by one passage.</p>
+            <div class="route-steps" id="route-steps"></div>
+          </div>
+          <p class="fine"><span class="mono" style="color:var(--or)">Note</span> · Illustrates the adaptive routing
+            architecture; the live preview below performs lexical passage retrieval directly in your browser.</p>
+        </div>
+
+        <!-- BinaryAI frame_28s-inspired SVG Routing Graph overlaid on Double Helix -->
+        <div class="diagram-frame reveal">
+          <svg viewBox="0 0 600 420" id="routing-svg" role="img" aria-label="Adaptive retrieval routing graph">
+            <!-- Incoming Query -> Router -->
+            <path class="svg-link active" id="rl-in" d="M126 210 L214 210" />
+            <!-- Router -> 4 Pathways -->
+            <path class="svg-link" id="rl-0" d="M318 190 C372 150, 385 78, 434 78" />
+            <path class="svg-link" id="rl-1" d="M324 202 C372 182, 392 166, 434 166" />
+            <path class="svg-link" id="rl-2" d="M324 218 C372 238, 392 254, 434 254" />
+            <path class="svg-link" id="rl-3" d="M318 230 C372 270, 385 342, 434 342" />
+
+            <!-- Query Node -->
+            <g class="svg-node active">
+              <rect x="20" y="182" width="106" height="56" rx="8" />
+              <text class="n-title" x="73" y="207" text-anchor="middle">QUERY</text>
+              <text class="n-sub" x="73" y="222" text-anchor="middle">USER INTENT</text>
+            </g>
+
+            <!-- Central Circular Router Node -->
+            <g class="svg-node active">
+              <circle cx="270" cy="210" r="54"
+                style="stroke:var(--or);stroke-width:1.6;filter:drop-shadow(0 0 18px rgba(242,79,39,0.4))" />
+              <text class="n-title" x="270" y="206" text-anchor="middle">ROUTING</text>
+              <text class="n-sub" x="270" y="222" text-anchor="middle" style="fill:var(--or-amber)">ENGINE</text>
+            </g>
+
+            <!-- Destination Nodes -->
+            <g class="svg-node" id="rn-0" data-route-idx="0" tabindex="0">
+              <rect x="434" y="48" width="146" height="60" rx="8" />
+              <text class="n-title" x="507" y="75" text-anchor="middle">SIMPLE</text>
+              <text class="n-sub" x="507" y="91" text-anchor="middle">SINGLE PASS</text>
+            </g>
+            <g class="svg-node" id="rn-1" data-route-idx="1" tabindex="0">
+              <rect x="434" y="136" width="146" height="60" rx="8" />
+              <text class="n-title" x="507" y="163" text-anchor="middle">HYBRID</text>
+              <text class="n-sub" x="507" y="179" text-anchor="middle">VECTOR + RERANK</text>
+            </g>
+            <g class="svg-node" id="rn-2" data-route-idx="2" tabindex="0">
+              <rect x="434" y="224" width="146" height="60" rx="8" />
+              <text class="n-title" x="507" y="251" text-anchor="middle">MULTI-DOC</text>
+              <text class="n-sub" x="507" y="267" text-anchor="middle">SIDE-BY-SIDE</text>
+            </g>
+            <g class="svg-node" id="rn-3" data-route-idx="3" tabindex="0">
+              <rect x="434" y="312" width="146" height="60" rx="8" />
+              <text class="n-title" x="507" y="339" text-anchor="middle">VERIFY</text>
+              <text class="n-sub" x="507" y="355" text-anchor="middle">CLAIM AUDIT</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 06. EVIDENCE-AWARE INTELLIGENCE (Constellation) ================= -->
+    <section id="evidence" class="section-divider" data-form="5" data-name="Evidence Intelligence">
+      <div class="wrap evidence-grid">
+        <div class="reveal">
+          <span class="eyebrow">Evidence-Aware Intelligence</span>
+          <h2 class="sp" style="margin-top:20px">Every Claim Points <em>Back.</em></h2>
+          <p class="lead">Inspect each numbered marker to reveal the underlying passage, source file, page number, and
+            verification status. Unsupported statements are flagged instead of glossed over.</p>
+
+          <div class="ev-card">
+            <p class="ev-answer">
+              <span class="claim active" data-ev-claim="0">Full-time staff with six months of service
+                qualify</span><button class="cite-btn sel" type="button" data-ev="0">1</button>,
+              once they have <span class="claim" data-ev-claim="1">finished onboarding</span><button class="cite-btn"
+                type="button" data-ev="1">2</button>.
+              <span class="claim" data-ev-claim="2">Contractors are excluded</span><button class="cite-btn"
+                type="button" data-ev="2">3</button>,
+              unless <span class="claim" data-ev-claim="3">HR approves an exception in writing</span><button
+                class="cite-btn" type="button" data-ev="3">4</button>.
+              <span class="claim" data-ev-claim="4">Travel stipends auto-renew annually</span><button class="cite-btn"
+                type="button" data-ev="4">?</button>.
+            </p>
+            <div id="ev-inspector" aria-live="polite"></div>
+            <p class="mono" style="font-size:11.5px;margin:12px 0 0;color:var(--mu-dim);text-transform:none;letter-spacing:0.01em">Illustrative passage set · Production verification and relevance scores are computed by your workspace backend.</p>
+          </div>
+        </div>
+
+        <!-- Evidence graph: SVG anchors and labels over the shared WebGL canvas -->
+        <div class="diagram-frame reveal ev-graph-frame">
+          <svg viewBox="0 0 820 700" id="constellation-svg" role="img"
+            aria-label="Evidence citation constellation network with 7 radial source directions">
+            <!-- Positions are written every frame by particles.js (placeEvNodes) so anchors, labels, links and
+                 particles turn together. The values here are the resting layout if scripts do not run. -->
+            <g data-ev-pos="0" transform="translate(322.7 118.7) scale(1.101)">
+              <g class="svg-node ev-node active" data-ev-node="0" tabindex="0" role="button"
+                aria-label="Inspect Claim 1: Employee_Policy.pdf page 4">
+                <circle r="46" class="ev-hit" />
+                <circle r="20" class="ev-ring" />
+                <circle r="7" class="ev-core-dot" />
+                <text class="n-title ev-label-title" y="-46" text-anchor="middle">POLICY.PDF · P.4</text>
+                <text class="n-sub ev-label-sub" y="-32" text-anchor="middle">CLAIM [1] · SUPPORTED</text>
+              </g>
+            </g>
+            <g data-ev-pos="1" transform="translate(626.5 207.9) scale(1.026)">
+              <g class="svg-node ev-node" data-ev-node="1" tabindex="0" role="button"
+                aria-label="Inspect Claim 2: Employee_Policy.pdf page 5">
+                <circle r="46" class="ev-hit" />
+                <circle r="20" class="ev-ring" />
+                <circle r="7" class="ev-core-dot" />
+                <text class="n-title ev-label-title" y="-46" text-anchor="middle">POLICY.PDF · P.5</text>
+                <text class="n-sub ev-label-sub" y="-32" text-anchor="middle">CLAIM [2] · SUPPORTED</text>
+              </g>
+            </g>
+            <g data-ev-pos="5" transform="translate(528.7 276.3) scale(0.890)">
+              <g class="svg-node ev-node ev-corpus-node" data-ev-node="5" tabindex="0" role="button"
+                aria-label="Inspect indexed passage: Benefits_Handbook.docx page 36">
+                <circle r="46" class="ev-hit" />
+                <circle r="20" class="ev-ring ev-ring-corpus" />
+                <circle r="7" class="ev-core-dot" />
+                <text class="n-title ev-label-title" y="-46" text-anchor="middle">HANDBOOK.DOCX · P.36</text>
+                <text class="n-sub ev-label-sub" y="-32" text-anchor="middle">CORPUS · §11.1</text>
+              </g>
+            </g>
+            <g data-ev-pos="6" transform="translate(178.3 397.8) scale(0.980)">
+              <g class="svg-node ev-node ev-corpus-node" data-ev-node="6" tabindex="0" role="button"
+                aria-label="Inspect indexed passage: Contractor_Terms.txt page 3">
+                <circle r="46" class="ev-hit" />
+                <circle r="20" class="ev-ring ev-ring-corpus" />
+                <circle r="7" class="ev-core-dot" />
+                <text class="n-title ev-label-title" y="42" text-anchor="middle">TERMS.TXT · P.3</text>
+                <text class="n-sub ev-label-sub" y="56" text-anchor="middle">CORPUS · §4.0</text>
+              </g>
+            </g>
+            <g data-ev-pos="3" transform="translate(337.4 430.7) scale(0.880)">
+              <g class="svg-node ev-node" data-ev-node="3" tabindex="0" role="button"
+                aria-label="Inspect Claim 4: Benefits_Handbook.docx page 31">
+                <circle r="46" class="ev-hit" />
+                <circle r="20" class="ev-ring" />
+                <circle r="7" class="ev-core-dot" />
+                <text class="n-title ev-label-title" y="42" text-anchor="middle">HANDBOOK.DOCX · P.31</text>
+                <text class="n-sub ev-label-sub" y="56" text-anchor="middle">CLAIM [4] · SUPPORTED</text>
+              </g>
+            </g>
+            <g data-ev-pos="2" transform="translate(490.2 580.1) scale(1.110)">
+              <g class="svg-node ev-node" data-ev-node="2" tabindex="0" role="button"
+                aria-label="Inspect Claim 3: Contractor_Terms.txt page 1">
+                <circle r="46" class="ev-hit" />
+                <circle r="20" class="ev-ring" />
+                <circle r="7" class="ev-core-dot" />
+                <text class="n-title ev-label-title" y="42" text-anchor="middle">TERMS.TXT · P.1</text>
+                <text class="n-sub ev-label-sub" y="56" text-anchor="middle">CLAIM [3] · SUPPORTED</text>
+              </g>
+            </g>
+            <g data-ev-pos="4" transform="translate(439.9 591.7) scale(0.973)">
+              <g class="svg-node ev-node ev-warn-node" data-ev-node="4" tabindex="0" role="button"
+                aria-label="Inspect unverified claim: No source document found">
+                <circle r="46" class="ev-hit" />
+                <circle r="18" class="ev-ring ev-ring-warn" />
+                <text class="n-title ev-warn-mark" y="5" text-anchor="middle">?</text>
+                <text class="n-title ev-label-title ev-label-warn" y="42" text-anchor="middle">NO SOURCE FOUND</text>
+                <text class="n-sub ev-label-sub ev-label-warn-sub" y="56" text-anchor="middle">UNVERIFIED · FLAGGED</text>
+              </g>
+            </g>
+            <g class="svg-node ev-hub-node active" aria-hidden="false">
+              <circle cx="410" cy="348" r="60" class="ev-hub-ring" />
+              <text class="n-title ev-hub-title" x="410" y="346" text-anchor="middle">EVIDENCE</text>
+              <text class="n-sub ev-hub-sub" x="410" y="362" text-anchor="middle">VERIFIED GRAPH</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 07. INTERACTIVE PLATFORM PREVIEW ================= -->
+    <section id="workspace" class="section-divider" data-form="6" data-name="Platform Preview">
+      <div class="wrap">
+        <div class="workspace-header reveal">
+          <div>
+            <span class="eyebrow">Interactive Platform Preview</span>
+            <h2 class="sp" style="margin-top:20px">Built Around Your <em>Documents.</em></h2>
+          </div>
+          <span class="honest-badge">● Live browser .TXT/.MD retrieval · PDF/DOCX validation</span>
+        </div>
+
+        <div class="workbench reveal" aria-label="Interactive document intelligence preview">
+          <!-- Column 1: Upload + Document Library -->
+          <div class="wb-col">
+            <div class="wb-head">
+              <span class="mono">Document Library</span>
+              <span class="mono" id="wb-doc-count" style="color:var(--or-amber)">3 docs</span>
+            </div>
+            <div class="wb-drop" id="wb-drop" tabindex="0" role="button" aria-label="Upload or validate documents">
+              <strong>+ Drop documents here</strong>
+              <span>TXT / MD indexed live · PDF / DOCX validated · ≤ 25 MB</span>
+            </div>
+            <input type="file" id="wb-file-input" multiple accept=".pdf,.docx,.txt,.md" hidden>
+            <div class="wb-docs" id="wb-doc-list"></div>
+          </div>
+
+          <!-- Column 2: Evidence Chat -->
+          <div class="wb-col">
+            <div class="wb-head">
+              <span class="mono">Evidence Chat · Extractive Retrieval</span>
+              <span class="mono" style="color:var(--ok)">● Local Engine</span>
+            </div>
+            <div class="wb-chat-log" id="wb-chat-log" aria-live="polite"></div>
+            <div class="wb-prompts" id="wb-prompts">
+              <button class="wb-prompt-btn" type="button" data-q="What are the eligibility requirements?">Eligibility
+                requirements?</button>
+              <button class="wb-prompt-btn" type="button"
+                data-q="Are contractors eligible and are there exceptions?">Contractors &amp; exceptions?</button>
+              <button class="wb-prompt-btn" type="button" data-q="How does onboarding affect benefits?">Onboarding &amp;
+                benefits?</button>
+            </div>
+            <form class="wb-input-bar" id="wb-form">
+              <input type="text" id="wb-input" placeholder="Ask a question across your indexed documents…"
+                autocomplete="off" aria-label="Ask a question">
+              <button class="btn-primary sm" type="submit">Ask →</button>
+            </form>
+          </div>
+
+          <!-- Column 3: Retrieved Evidence & Insights -->
+          <div class="wb-col evidence-col">
+            <div class="wb-head">
+              <span class="mono">Retrieved Evidence</span>
+              <span class="mono" id="wb-ev-tag" style="color:var(--mu)">Ready</span>
+            </div>
+            <div class="wb-evidence" id="wb-evidence">
+              <div class="wb-stat-row">
+                <div class="wb-stat"><strong id="wb-stat-docs">3</strong><span>Docs Indexed</span></div>
+                <div class="wb-stat"><strong id="wb-stat-chunks">9</strong><span>Total Chunks</span></div>
+              </div>
+              <div id="wb-snippet-list" style="display:flex;flex-direction:column;gap:10px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 08. PRIVACY & TRUST (Cream Contrast Band) ================= -->
+    <section class="compact" id="trust" data-form="7" data-name="Trust">
+      <div class="wrap trust-grid">
+        <div class="reveal">
+          <span class="eyebrow">Privacy &amp; Integrity</span>
+          <h2 class="sp" style="margin-top:20px">Trust You Can <em>Inspect.</em></h2>
+          <p class="lead">Reliable document intelligence refuses to hide uncertainty behind fluent prose. Every
+            safeguard is built around visibility and human verification.</p>
+        </div>
+        <div class="trust-list reveal">
+          <div class="trust-row-item">
+            <span class="mono">01</span>
+            <h3>Document Sovereignty</h3>
+            <p>Uploaded preview files stay in your browser memory only. Files you add after
+              signing in are stored in your own workspace.</p>
+          </div>
+          <div class="trust-row-item">
+            <span class="mono">02</span>
+            <h3>Source Traceability</h3>
+            <p>Every cited claim points directly to its source document, page/chunk marker, and highlighted passage so
+              reviewers can confirm it in seconds.</p>
+          </div>
+          <div class="trust-row-item">
+            <span class="mono">03</span>
+            <h3>Honest Uncertainty</h3>
+            <p>Claims lacking a matching retrieved passage are flagged openly as unsupported instead of being presented
+              as verified fact.</p>
+          </div>
+          <div class="trust-row-item">
+            <span class="mono">04</span>
+            <h3>Transparent Scoring</h3>
+            <p>No fabricated confidence numbers — the interactive preview computes real lexical term-overlap scores
+              directly from the loaded text.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 09. FINAL CTA (Tilted Dual-Orbital Rings) ================= -->
+    <section id="cta" data-form="8" data-name="Understand Them">
+      <div class="wrap">
+        <div class="cta-layout reveal">
+          <span class="eyebrow">EvidenceAI</span>
+          <h2 class="sp">Don't Just Search Documents. <em>Understand Them.</em></h2>
+          <p class="lead">Move from opaque chat answers to an evidence-aware retrieval system built for verifiable,
+            traceable document intelligence.</p>
+          <div class="cta-pills">
+            <span>Ingestion</span>
+            <span>Chunking</span>
+            <span>Retrieval</span>
+            <span>Ranking</span>
+            <span>Verification</span>
+            <span>Citations</span>
+          </div>
+          <div class="ctas">
+            <a class="btn-primary magnetic" href="/login">Get Started <span class="arrow">→</span></a>
+            <a class="btn-ghost magnetic" href="#workspace">Try Live Preview <span class="arrow">→</span></a>
+          </div>
+          <p class="cta-signoff sp">Ask. Trace. <em>Verify.</em></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-cols">
+      <div class="footer-col footer-about">
+        <a class="brand brand--static" href="#hero" aria-label="EvidenceAI home">
+          <svg class="brand-svg brand-logo-img eagle-svg" viewBox="0 0 120 100" width="42" height="42" fill="none" overflow="visible" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="evFootEwBack" x1="15%" y1="95%" x2="88%" y2="5%">
+                <stop offset="0%" stop-color="#8A1706"/>
+                <stop offset="48%" stop-color="#C82E12"/>
+                <stop offset="86%" stop-color="#EA4E1A"/>
+                <stop offset="100%" stop-color="#FF9624"/>
+              </linearGradient>
+              <linearGradient id="evFootEwTail" x1="92%" y1="8%" x2="8%" y2="95%">
+                <stop offset="0%" stop-color="#9E1D08"/>
+                <stop offset="44%" stop-color="#DF3E16"/>
+                <stop offset="80%" stop-color="#FF841A"/>
+                <stop offset="100%" stop-color="#FFC82C"/>
+              </linearGradient>
+              <linearGradient id="evFootEwBody" x1="5%" y1="82%" x2="96%" y2="18%">
+                <stop offset="0%" stop-color="#9E1D08"/>
+                <stop offset="40%" stop-color="#D93814"/>
+                <stop offset="78%" stop-color="#F25422"/>
+                <stop offset="100%" stop-color="#FF8A1E"/>
+              </linearGradient>
+              <linearGradient id="evFootEwHead" x1="0%" y1="75%" x2="100%" y2="20%">
+                <stop offset="0%" stop-color="#F25422"/>
+                <stop offset="34%" stop-color="#FF8A1E"/>
+                <stop offset="76%" stop-color="#FFC82C"/>
+                <stop offset="100%" stop-color="#FFE374"/>
+              </linearGradient>
+              <linearGradient id="evFootEwFront" x1="92%" y1="95%" x2="6%" y2="4%">
+                <stop offset="0%" stop-color="#B8240C"/>
+                <stop offset="32%" stop-color="#F25422"/>
+                <stop offset="72%" stop-color="#FF841A"/>
+                <stop offset="100%" stop-color="#FFC82C"/>
+              </linearGradient>
+              <linearGradient id="evFootEwCovert" x1="95%" y1="92%" x2="10%" y2="6%">
+                <stop offset="0%" stop-color="#E64618"/>
+                <stop offset="50%" stop-color="#FF8A1E"/>
+                <stop offset="100%" stop-color="#FFE068"/>
+              </linearGradient>
+            </defs>
+            <g class="eagle-lift">
+              <g class="eagle-wing-back">
+                <path d="M55 46 C54 32 61 18 76 6 C81 2.2 85.5 2.4 87.5 5 C81.5 10.6 77.5 16.5 75.5 22.2 C81.2 16.8 87.2 13 92.2 12 C84.8 18.8 79 26.2 76.2 32.5 C80.2 29.6 84.5 27.6 88 27.2 C79.8 34 73.2 41 67.5 47 Z" fill="url(#evFootEwBack)"/>
+                <path d="M55 46 C52 33 54 20 62 10 C61 20 60 32 60 44 Z" fill="#8C1705"/>
+                <path d="M62 44 C64 30 71 16 84.5 5.2 C81 13.5 75.5 26 68.5 42 Z" fill="#FF9E26" opacity="0.52"/>
+              </g>
+              <g class="eagle-tail">
+                <path d="M48 56 C35 61 22 68 10 77 C23 74 36 68 49 61 Z" fill="#9E1D08"/>
+                <path d="M50 58 C37 64 25 73 15 84 C30 78 42 70 53 62 Z" fill="url(#evFootEwTail)"/>
+                <path d="M52 60 C42 68 33 77 24 88 C38 80 48 71 56 62 Z" fill="url(#evFootEwTail)"/>
+                <path d="M51 59 C42 68 34 76 26 85.5 C36 77 45 68 53.5 60 Z" fill="#FFD148" opacity="0.55"/>
+              </g>
+              <g class="eagle-body">
+                <path d="M44 58 C51 46 63 39 76 39 C81 35 87 32.2 94.5 31.8 C101 31.5 106.5 34 109.5 37.8 C112 40.5 113.2 43.2 113.2 45.2 C110.2 42 106.4 40.4 102.2 40.6 C99.5 40.8 97 41.8 95 43.4 C93.2 48.2 89.2 53.5 82.8 58 C74.5 64 62.5 67 51.5 63.8 C48 62.8 45.5 60.8 44 58 Z" fill="url(#evFootEwBody)"/>
+                <path d="M46 59 C54 64.5 65 65.5 76 61.2 C84.5 57.8 90.8 51.6 94 45 C88 51.2 80.5 56 71.2 58.6 C61.5 61.2 52.8 61 46 59 Z" fill="#8A1706" opacity="0.8"/>
+                <path d="M72 41.5 C77 35 85 31.8 94.5 31.8 C101 31.5 106.5 34 109.5 37.8 C104.5 38.2 99.8 39.2 95.8 41.4 C93.6 43.6 90.8 45.4 87.6 46.2 C89.2 44.2 89.8 42.6 89.4 41.6 C85.8 43.8 82 44.8 78.2 44.8 C80.2 43.1 81 41.8 80.8 40.8 C78 42 74.8 42.2 72 41.5 Z" fill="url(#evFootEwHead)"/>
+                <path d="M77 37.8 C83.5 33.4 91.5 31.8 99.2 32.6 C106.5 33.4 111.6 37.6 113.2 45.2 C110.2 41.2 105.8 38.6 99.5 37.8 C92 36.8 84 37.2 77 37.8 Z" fill="#FFE27A" opacity="0.84"/>
+                <path d="M98.5 41.4 C102.5 39.6 106.8 39.6 110.6 41.6 C106.8 41.2 102.8 41.5 98.5 41.4 Z" fill="#6E1304"/>
+                <path d="M92.5 36 C95.6 34.4 99.2 34.8 101 36.4 C98.2 36.8 95 36.9 92.5 36 Z" fill="#5A1003"/>
+                <path d="M91.5 35.1 C94.8 33.3 98.8 33.4 101.6 35.2" stroke="#FFE890" stroke-width="0.7" stroke-linecap="round" opacity="0.85"/>
+              </g>
+              <g class="eagle-wing-front">
+                <path d="M65 50 C55 34 39 19 18 9 C13 6.5 9 4.8 6 4 C14 14 23 26 30 37 C23 36 16 36 12 37 C21 43 32 48 44 52 C35 51 26 50 19 49 C32 54 46 56 59 54 C62 53 64 51.8 65 50 Z" fill="#B8240C"/>
+                <path d="M63 49 C49 30 31 15 6 4 C23 16 40 31 54 48 Z" fill="url(#evFootEwFront)"/>
+                <path d="M61 49 C45 33 26 20 5 13 C23 23 40 36 53 49 Z" fill="url(#evFootEwFront)"/>
+                <path d="M60 50 C43 39 25 30 8 25 C24 33 41 42 54 51 Z" fill="url(#evFootEwFront)"/>
+                <path d="M59 51 C43 44 27 38 12 37 C28 43 43 49 55 53 Z" fill="#D93814"/>
+                <path d="M66 50 C58 34 42 18 18 8 C13 5.8 9.2 4.5 6 4 C22 14 38 29 49 45.5 C53.8 52 60 53.2 66 50 Z" fill="url(#evFootEwCovert)"/>
+                <path d="M62 50 C50 39 36 29 22 21 C34 31 45 41 55 50.5 C57.8 52 60 52 62 50 Z" fill="#C82E12" opacity="0.52"/>
+                <path d="M65 48.5 C56 32.5 40 17 17.5 7.5 C13.2 5.6 9.2 4.5 6 4 C21.5 12 38 25 53 41.5 C57.8 46.8 61.8 49.2 65 48.5 Z" fill="#FFE682" opacity="0.76"/>
+              </g>
+            </g>
+          </svg>
+          <span class="brand-wordmark">Evidence<span class="brand-ai">AI</span></span>
+        </a>
+        <p>Evidence-aware adaptive retrieval for document intelligence. Every verified answer traces directly back to a
+          document, page, and passage.</p>
+      </div>
+      <nav class="footer-col" aria-label="Product">
+        <span class="mono">Product</span>
+        <a href="#platform">Platform</a>
+        <a href="#problem">Why search falls short</a>
+        <a href="#workspace">Live preview</a>
+      </nav>
+      <nav class="footer-col" aria-label="System">
+        <span class="mono">System</span>
+        <a href="#architecture">Architecture</a>
+        <a href="#routing">Adaptive routing</a>
+        <a href="#evidence">Evidence graph</a>
+      </nav>
+      <nav class="footer-col" aria-label="Integrity">
+        <span class="mono">Integrity</span>
+        <a href="#trust">Privacy &amp; trust</a>
+        <a href="/login">Get started</a>
+      </nav>
+    </div>
+    <div class="footer-mark" id="footer-wordmark" aria-label="Evidence AI">
+      <div class="footer-mark-inner">
+        <span class="footer-mark-base" aria-hidden="true">EVIDENCE AI</span>
+        <span class="footer-mark-glow" aria-hidden="true">EVIDENCE AI</span>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span class="mono">EvidenceAI · Evidence-Aware Adaptive RAG</span>
+      <button class="mono" id="motion-toggle" type="button" title="Switch between full and calm motion">Motion</button>
+      <span class="mono">Document intelligence platform</span>
+    </div>
+  </footer>
+
+  <!-- Fixed Navigation Rail & Counter -->
+  <div id="rail" aria-label="Section shortcuts"></div>
+  <div id="section-counter">01 / 09 — Intro</div>
+
+  <!-- Shown once when the operating system asks for reduced motion -->
+  <div id="motion-note" role="region" aria-label="Motion setting" hidden>
+    <p>Animation effects are turned off in your system settings, so this site is using calm motion.</p>
+    <div>
+      <button class="btn-primary sm" type="button" id="motion-note-on">Use full motion</button>
+      <button class="btn-ghost sm" type="button" id="motion-note-keep">Keep calm</button>
+    </div>
+  </div>
+
+  <!-- Toast Status -->
+  <div id="toast" role="status" aria-live="polite"></div>

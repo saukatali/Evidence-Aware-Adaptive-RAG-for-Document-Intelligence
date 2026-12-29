@@ -1,0 +1,55 @@
+# Environment & secrets (never commit real credentials)
+.env
+.env.local
+.env.*.local
+!.env.example
+!.env.*.example
+!.env.docker.example
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime storage, models, DB dumps & private uploads
+evidence-ai-backend/storage/uploads/*
+!evidence-ai-backend/storage/uploads/.gitkeep
+evidence-ai-backend/storage/backups/*
+evidence-ai-backend/storage/models/*
+evidence-ai-backend/storage/ppt_assets/*
+evidence-ai-backend/storage/tessdata/*
+evidence-ai-backend/storage/*.db
+evidence-ai-backend/storage/*.sqlite*
+evidence-ai-backend/*.db
+*.dump
+*.bak
+*.sqlite
+*.sqlite3
+
+# Logs & OS / IDE
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.sw?

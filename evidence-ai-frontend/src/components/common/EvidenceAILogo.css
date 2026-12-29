@@ -1,0 +1,1350 @@
+.ev-logo-root {
+  --ev-doc: #f4f0ea;
+  --ev-wordmark: #f4f0ea;
+  --ev-ai: #ff5728;
+  --ev-tagline: #b5b5b5;
+  --ev-particle-grey: #777777;
+  --ev-particle-light: #b5b5b5;
+  --ev-particle-orange: #ff641f;
+  --ev-particle-highlight: #ff8a32;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  user-select: none;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.ev-logo-root--sm {
+  gap: 9px;
+}
+
+.ev-logo-root--lg {
+  gap: 16px;
+}
+
+.ev-icon-svg {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+.ev-icon-img {
+  user-select: none;
+  pointer-events: none;
+  overflow: visible;
+  transition: scale 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+}
+
+/* =========================================================================
+   Luxury Flying Eagle — Subtle, Effortless Soaring Glide (3.4s loop)
+   Gentle wing movement & whisper-soft float; never distracting in navbar.
+   ========================================================================= */
+
+.eagle-svg {
+  overflow: visible;
+}
+
+.eagle-svg--flying {
+  will-change: filter;
+  animation: eagle-shadow-glow 3.4s ease-in-out infinite;
+  animation-play-state: running;
+}
+
+.eagle-svg--flying .eagle-lift {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+  animation: eagle-body-lift 3.4s ease-in-out infinite;
+  animation-play-state: running;
+}
+
+.eagle-svg--flying .eagle-body {
+  transform-box: fill-box;
+  transform-origin: 68% 48%;
+  will-change: transform;
+  animation: eagle-head-steady 3.4s ease-in-out infinite;
+  animation-play-state: running;
+}
+
+.eagle-svg--flying .eagle-tail {
+  transform-box: fill-box;
+  transform-origin: 85% 9%;
+  will-change: transform;
+  animation: eagle-tail-balance 3.4s ease-in-out infinite;
+  animation-play-state: running;
+}
+
+.eagle-svg--flying .eagle-wing-front {
+  transform-box: fill-box;
+  transform-origin: 93% 90%;
+  will-change: transform;
+  animation: eagle-flap-front 3.4s ease-in-out infinite;
+  animation-play-state: running;
+}
+
+.eagle-svg--flying .eagle-wing-back {
+  transform-box: fill-box;
+  transform-origin: 18% 93%;
+  will-change: transform;
+  animation: eagle-flap-back 3.4s ease-in-out -0.24s infinite;
+  animation-play-state: running;
+}
+
+@keyframes eagle-flap-front {
+  0%,
+  100% {
+    transform: rotate(-5deg) scaleY(0.95);
+  }
+  50% {
+    transform: rotate(6deg) scaleY(1.03);
+  }
+}
+
+@keyframes eagle-flap-back {
+  0%,
+  100% {
+    transform: rotate(4.5deg) scaleY(1.03);
+  }
+  50% {
+    transform: rotate(-4.5deg) scaleY(0.95);
+  }
+}
+
+@keyframes eagle-body-lift {
+  0%,
+  100% {
+    transform: translateY(-1.8px);
+  }
+  50% {
+    transform: translateY(1.4px);
+  }
+}
+
+@keyframes eagle-head-steady {
+  0%,
+  100% {
+    transform: rotate(-0.8deg);
+  }
+  50% {
+    transform: rotate(0.9deg);
+  }
+}
+
+@keyframes eagle-tail-balance {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes eagle-shadow-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 1px 4px rgba(242, 84, 34, 0.28));
+  }
+  50% {
+    filter: drop-shadow(0 3px 8px rgba(255, 160, 40, 0.44));
+  }
+}
+
+.ev-logo-copy {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.ev-logo-wordmark {
+  font-family: var(--font-display, 'Manrope', sans-serif);
+  font-weight: 800;
+  font-size: var(--ev-wordmark-size, 22px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ev-wordmark);
+}
+
+.ev-logo-evidence {
+  display: inline-block;
+  color: var(--ev-wordmark);
+}
+
+.ev-logo-root .ev-logo-ai {
+  display: inline-block;
+  margin-left: 0.04em;
+  padding-right: 0.08em;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ev-ai);
+  transition: filter 0.3s ease;
+}
+
+.ev-logo-tagline-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.ev-logo-tagline-line {
+  flex: 1 1 18px;
+  height: 1px;
+  min-width: 14px;
+}
+
+.ev-logo-tagline-line--left {
+  background: linear-gradient(90deg, rgba(255, 106, 24, 0), #ff6a18);
+  transform-origin: right center;
+}
+
+.ev-logo-tagline-line--right {
+  background: linear-gradient(90deg, #ff6a18, rgba(255, 106, 24, 0));
+  transform-origin: left center;
+}
+
+.ev-logo-tagline {
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: var(--ev-tagline-size, 9px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ev-tagline);
+}
+
+.ev-orbit-core,
+.ev-node-halo {
+  transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ev-node-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Mostly static navbar hover: subtle orange glow */
+@media (any-hover: hover) {
+  .ev-logo-root--navbar:hover .ev-icon-img,
+  a:hover .ev-logo-root--navbar .ev-icon-img,
+  button:hover .ev-logo-root--navbar .ev-icon-img {
+    scale: 1.06;
+    filter: drop-shadow(0 0 8px rgba(255, 100, 31, 0.48));
+  }
+
+  .ev-logo-root--navbar:hover .ev-orbit-core,
+  a:hover .ev-logo-root--navbar .ev-orbit-core,
+  button:hover .ev-logo-root--navbar .ev-orbit-core {
+    filter: drop-shadow(0 0 4px rgba(255, 107, 36, 0.6));
+  }
+
+  .ev-logo-root--navbar:hover .ev-node-halo,
+  a:hover .ev-logo-root--navbar .ev-node-halo,
+  button:hover .ev-logo-root--navbar .ev-node-halo {
+    transform: scale(1.18);
+  }
+
+  .ev-logo-root--navbar:hover .ev-logo-ai,
+  a:hover .ev-logo-root--navbar .ev-logo-ai,
+  button:hover .ev-logo-root--navbar .ev-logo-ai {
+    filter: drop-shadow(0 0 10px rgba(255, 87, 40, 0.45));
+  }
+}
+
+/* Smooth entrance and ambient ember glow for the animated brand mark */
+.ev-icon-img.ev-icon--animated {
+  opacity: 0;
+  transform: scale(0.84) translate3d(-4px, 4px, 0);
+  filter: drop-shadow(0 0 18px rgba(255, 100, 31, 0.36));
+  animation:
+    evPhoenixReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards,
+    evPhoenixGlow 4.2s ease-in-out 1.05s infinite;
+}
+
+.ev-icon-img.ev-icon--cinematic {
+  animation:
+    evPhoenixReveal 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards,
+    evPhoenixGlow 4s ease-in-out 1.2s infinite;
+}
+
+@keyframes evPhoenixReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translate3d(-6px, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes evPhoenixGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 12px rgba(255, 92, 32, 0.26));
+  }
+  50% {
+    filter: drop-shadow(0 0 22px rgba(255, 128, 48, 0.46));
+  }
+}
+
+/* =========================================================================
+   Loading-screen 8-step choreographed intro + subtle steady ambient glow
+   ========================================================================= */
+
+/* Stage 2: Hundreds of grey, silver & orange particles converge smoothly into circular ring */
+.ev-icon--animated {
+  overflow: visible;
+}
+
+.ev-icon--animated .ev-particle-slot {
+  opacity: 0;
+  transform: translate3d(var(--p-dx, 0px), var(--p-dy, 0px), 0) scale(0.28);
+  animation: evParticleConverge 1.02s cubic-bezier(0.16, 1, 0.3, 1) var(--p-delay, 0.06s) forwards;
+}
+
+.ev-icon--animated .ev-particle-slot--stardust {
+  animation-duration: 1.15s;
+}
+
+.ev-icon--animated [data-layer='orange-particles'] {
+  filter: drop-shadow(0 0 2.8px rgba(255, 100, 31, 0.55));
+}
+
+.ev-icon--animated [data-layer='grey-particles'] {
+  filter: drop-shadow(0 0 1.5px rgba(200, 196, 190, 0.28));
+}
+
+.ev-icon--animated [data-layer='formation-stardust'] {
+  filter: drop-shadow(0 0 1.2px rgba(255, 120, 48, 0.22));
+}
+
+.ev-icon--animated .ev-particle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: evParticleFloat 4.8s ease-in-out var(--p-fdelay, 1.35s) infinite;
+}
+
+.ev-icon--animated .ev-particle--stardust {
+  opacity: var(--p-depth, 0.55);
+  animation: evStardustFloat 5.4s ease-in-out var(--p-fdelay, 1.45s) infinite;
+}
+
+/* Stage 3: Document outline draws cleanly + folded corner + 3 orange lines + warm highlight */
+.ev-icon--animated .ev-doc-outline {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: evStrokeDraw 0.72s cubic-bezier(0.22, 1, 0.36, 1) 1.02s forwards;
+}
+
+.ev-icon--animated .ev-doc-fold {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: top right;
+  transform: scale(0.84);
+  animation: evFadeScaleIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) 1.42s forwards;
+}
+
+.ev-icon--animated .ev-doc-line {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.ev-icon--animated .ev-doc-line--1 {
+  animation: evStrokeDraw 0.28s cubic-bezier(0.22, 1, 0.36, 1) 1.48s forwards;
+}
+
+.ev-icon--animated .ev-doc-line--2 {
+  animation: evStrokeDraw 0.28s cubic-bezier(0.22, 1, 0.36, 1) 1.60s forwards;
+}
+
+.ev-icon--animated .ev-doc-line--3 {
+  animation: evStrokeDraw 0.28s cubic-bezier(0.22, 1, 0.36, 1) 1.72s forwards;
+}
+
+.ev-icon--animated .ev-doc-sweep {
+  opacity: 0;
+  transform: translate3d(-16px, 0, 0);
+  animation: evDocLightSweep 0.76s cubic-bezier(0.22, 1, 0.36, 1) 1.68s forwards;
+}
+
+/* Stage 4: Orange orbital curve draws around document + traveling glowing node + ambient flow */
+.ev-icon--animated .ev-orbit-back,
+.ev-icon--animated .ev-orbit-glow,
+.ev-icon--animated .ev-orbit-core,
+.ev-icon--animated .ev-orbit-trail {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.ev-icon--animated .ev-orbit-back {
+  animation: evStrokeDraw 0.56s ease-out 1.62s forwards;
+}
+
+.ev-icon--animated .ev-orbit-glow,
+.ev-icon--animated .ev-orbit-core {
+  animation: evStrokeDraw 0.74s cubic-bezier(0.22, 1, 0.36, 1) 1.68s forwards;
+}
+
+.ev-icon--animated .ev-orbit-trail {
+  animation: evStrokeDraw 0.62s cubic-bezier(0.22, 1, 0.36, 1) 1.78s forwards;
+}
+
+.ev-icon--animated .ev-orbit-ambient {
+  opacity: 0;
+  animation: evOrbitAmbientFlow 4.2s linear 2.52s infinite;
+}
+
+.ev-icon--animated .ev-orbit-flare {
+  opacity: 0;
+  animation: evFadeIn 0.38s ease-out 1.74s forwards;
+}
+
+.ev-icon--animated .ev-orbit-traveler {
+  offset-path: path('M 7.56 44.23 A 45.8 13.8 0 1 0 97.6 47.8');
+  offset-rotate: 0deg;
+  opacity: 0;
+  animation: evNodeTravel 0.84s cubic-bezier(0.25, 0.9, 0.32, 1) 1.70s forwards;
+}
+
+.ev-icon--animated .ev-node-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation:
+    evNodeSettle 0.38s cubic-bezier(0.22, 1, 0.36, 1) 2.36s forwards,
+    evNodeGlow 3.2s ease-in-out 2.75s infinite;
+}
+
+/* Stage 5: High-contrast EvidenceAI wordmark & tagline reveal with subtle final orange glow */
+.ev-logo-root--animated .ev-logo-evidence {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  text-shadow: 0 0 28px rgba(250, 247, 242, 0.16);
+  animation: evTextReveal 0.58s cubic-bezier(0.22, 1, 0.36, 1) 1.95s forwards;
+}
+
+.ev-logo-root--animated .ev-logo-ai {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  background: linear-gradient(
+    108deg,
+    var(--ev-ai) 0%,
+    var(--ev-ai) 42%,
+    #ffb347 48%,
+    #fff3dc 50%,
+    #ffb347 52%,
+    var(--ev-ai) 58%,
+    var(--ev-ai) 100%
+  );
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(255, 87, 40, 0.34));
+  animation:
+    evTextReveal 0.54s cubic-bezier(0.22, 1, 0.36, 1) 2.10s forwards,
+    evAiSweep 0.84s cubic-bezier(0.22, 1, 0.36, 1) 2.28s forwards;
+}
+
+.ev-logo-root--animated .ev-logo-tagline {
+  opacity: 0;
+  letter-spacing: 0.32em;
+  animation: evTaglineReveal 0.58s cubic-bezier(0.22, 1, 0.36, 1) 2.48s forwards;
+}
+
+.ev-logo-root--animated .ev-logo-tagline-line {
+  opacity: 0;
+  transform: scaleX(0);
+  animation: evLineExpand 0.5s cubic-bezier(0.22, 1, 0.36, 1) 2.56s forwards;
+}
+
+@keyframes evStardustFloat {
+  0%,
+  100% {
+    opacity: calc(var(--p-depth, 0.55) * 0.72);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: var(--p-depth, 0.55);
+    transform: translate3d(0, var(--p-fy, -0.8px), 0) scale(1.08);
+  }
+}
+
+@keyframes evParticleConverge {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--p-dx, 0px), var(--p-dy, 0px), 0) scale(0.32);
+  }
+  70% {
+    opacity: 0.96;
+    transform: translate3d(calc(var(--p-dx, 0px) * 0.08), calc(var(--p-dy, 0px) * 0.08), 0) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes evParticleFloat {
+  0%,
+  100% {
+    opacity: 0.84;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, var(--p-fy, -0.85px), 0) scale(1.06);
+  }
+}
+
+@keyframes evFadeScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes evDocLightSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-16px, 0, 0);
+  }
+  24% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(76px, 0, 0);
+  }
+}
+
+@keyframes evOrbitAmbientFlow {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 100;
+  }
+  15% {
+    opacity: 0.48;
+  }
+  85% {
+    opacity: 0.48;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes evStrokeDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes evFadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes evNodeTravel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  16% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  86% {
+    offset-distance: 100%;
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+    transform: scale(0.45);
+  }
+}
+
+@keyframes evNodeSettle {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes evNodeGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px rgba(255, 179, 71, 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 5px rgba(255, 179, 71, 0.65));
+  }
+}
+
+@keyframes evTextReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes evAiSweep {
+  0% {
+    background-position: 100% 0;
+  }
+  99% {
+    background-position: 0% 0;
+    color: transparent;
+  }
+  100% {
+    background-position: 0% 0;
+    color: var(--ev-ai);
+  }
+}
+
+@keyframes evTaglineReveal {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.34em;
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0.22em;
+  }
+}
+
+@keyframes evLineExpand {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 520px) {
+  .ev-logo-root--lg {
+    gap: 11px;
+    --ev-wordmark-size: 32px !important;
+    --ev-tagline-size: 7.2px !important;
+  }
+
+  .ev-logo-root--lg .ev-icon-svg {
+    width: 56px;
+    height: 56px;
+  }
+
+  .ev-logo-root--lg .ev-logo-tagline {
+    letter-spacing: 0.16em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ev-icon--animated .ev-particle-slot,
+  .ev-icon--animated .ev-particle,
+  .ev-icon--animated .ev-particle--stardust,
+  .ev-icon--animated .ev-doc-outline,
+  .ev-icon--animated .ev-doc-fold,
+  .ev-icon--animated .ev-doc-line,
+  .ev-icon--animated .ev-doc-sweep,
+  .ev-icon--animated .ev-orbit-back,
+  .ev-icon--animated .ev-orbit-glow,
+  .ev-icon--animated .ev-orbit-core,
+  .ev-icon--animated .ev-orbit-trail,
+  .ev-icon--animated .ev-orbit-ambient,
+  .ev-icon--animated .ev-orbit-flare,
+  .ev-icon--animated .ev-node-group,
+  .ev-logo-root--animated .ev-logo-evidence,
+  .ev-logo-root--animated .ev-logo-ai,
+  .ev-logo-root--animated .ev-logo-tagline,
+  .ev-logo-root--animated .ev-logo-tagline-line,
+  .ev-loader-ambient,
+  .ev-loader-halo-core,
+  .ev-loader-dust-dot,
+  .ev-loader-fill::after,
+  .ev-loader-progress-shell {
+    animation: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+    transform: none !important;
+  }
+
+  .ev-icon--animated .ev-doc-sweep,
+  .ev-icon--animated .ev-orbit-ambient,
+  .ev-icon--animated .ev-orbit-traveler {
+    display: none !important;
+  }
+
+  .ev-logo-root--animated .ev-logo-ai {
+    background: none !important;
+    color: var(--ev-ai) !important;
+  }
+
+  .ev-logo-root--animated .ev-logo-tagline {
+    letter-spacing: 0.22em !important;
+  }
+
+  .ev-loader-overlay {
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+  }
+}
+
+/* =========================================================================
+   CINEMATIC FULL-SCREEN LOADER OVERLAY
+   ========================================================================= */
+
+.ev-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 4vw, 48px);
+  background: #030303;
+  color: #faf7f2;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.68s ease;
+}
+
+/* Beat [data-theme='light'] overrides in index.css so intro logo is always high-contrast ivory */
+.ev-loader-overlay .ev-logo-root,
+[data-theme='light'] .ev-loader-overlay .ev-logo-root {
+  --ev-doc: #faf7f2;
+  --ev-wordmark: #faf7f2;
+  --ev-ai: #ff5728;
+  --ev-tagline: rgba(244, 240, 234, 0.88);
+  --ev-particle-grey: #828282;
+  --ev-particle-light: #c8c4be;
+  --ev-particle-orange: #ff641f;
+  --ev-particle-highlight: #ff8a32;
+}
+
+.ev-loader-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: min(980px, 94vw);
+  transition:
+    opacity 0.64s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.42s ease;
+}
+
+/* Proportional desktop / tablet scaling for large, clear loader visibility */
+.ev-loader-stage .ev-logo-root--xl {
+  gap: clamp(18px, 2.2vw, 30px);
+}
+
+.ev-loader-stage .ev-logo-root--xl .ev-icon-svg {
+  width: clamp(90px, 9.2vw, 132px);
+  height: clamp(90px, 9.2vw, 132px);
+}
+
+.ev-loader-stage .ev-logo-root--xl .ev-logo-wordmark {
+  font-size: clamp(48px, 5.2vw, 76px);
+}
+
+.ev-loader-stage .ev-logo-root--xl .ev-logo-tagline-row {
+  margin-top: clamp(7px, 0.8vw, 11px);
+  gap: clamp(8px, 1vw, 12px);
+}
+
+.ev-loader-stage .ev-logo-root--xl .ev-logo-tagline {
+  font-size: clamp(9.5px, 0.85vw, 12px);
+}
+
+.ev-loader-overlay--exiting {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.72s ease;
+}
+
+.ev-loader-overlay--exiting .ev-loader-stage {
+  opacity: 0;
+  transform: scale(1.022);
+  filter: brightness(1.04);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.42s ease;
+}
+
+.ev-loader-overlay--exiting .ev-flight-layer {
+  opacity: 0;
+  transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================================
+   360° CIRCULAR SPARROW FLIGHT LAYER (Splash Screen Only)
+   ========================================================================= */
+
+.ev-flight-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ev-flight-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.ev-flight-ring-glow,
+.ev-flight-bird-ring-glow {
+  filter: blur(4px);
+}
+
+.ev-flight-sparrow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  pointer-events: none;
+  overflow: visible;
+  opacity: 0;
+  transform-origin: center center;
+  will-change: transform, filter, opacity;
+}
+
+.ev-flight-sparrow-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.ev-flight-landing-halo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 214, 122, 0.55) 0%,
+    rgba(255, 118, 38, 0.28) 38%,
+    transparent 70%
+  );
+  filter: blur(12px);
+  will-change: transform, opacity;
+}
+
+.ev-loader-logo-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hide the static slot mark ONLY while the flying sparrow takes over that exact slot (zero layout shift!) */
+.ev-loader-stage--flight .ev-logo-root .ev-icon-img {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+/* Keep EvidenceAI wordmark crisp & clearly readable throughout the 360° orbit */
+.ev-loader-stage--flight .ev-logo-root--animated .ev-logo-evidence {
+  animation: evTextReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+}
+
+.ev-loader-stage--flight .ev-logo-root--animated .ev-logo-ai {
+  animation:
+    evTextReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards,
+    evAiSweep 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+}
+
+.ev-loader-stage--flight .ev-logo-root--animated .ev-logo-tagline {
+  animation: evTaglineReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards;
+}
+
+.ev-loader-stage--flight .ev-logo-root--animated .ev-logo-tagline-line {
+  animation: evLineExpand 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+}
+
+.ev-loader-overlay--exiting .ev-loader-progress-shell {
+  opacity: 0 !important;
+  transition: opacity 0.28s ease !important;
+}
+
+.ev-loader-ambient {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 760px 340px at 50% 45%, rgba(255, 87, 40, 0.14) 0%, rgba(255, 138, 66, 0.055) 38%, transparent 72%),
+    radial-gradient(circle 460px at 28% 52%, rgba(255, 106, 24, 0.08) 0%, transparent 64%),
+    radial-gradient(circle 400px at 74% 38%, rgba(255, 179, 71, 0.045) 0%, transparent 60%);
+  opacity: 0;
+  animation:
+    evFadeIn 0.85s ease-out forwards,
+    evLoaderAmbientBreath 6.4s ease-in-out 0.85s infinite;
+}
+
+.ev-loader-halo-core {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: clamp(260px, 34vw, 480px);
+  height: clamp(140px, 18vw, 240px);
+  transform: translate(-50%, -58%);
+  border-radius: 999px;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(255, 106, 24, 0.14) 0%, rgba(255, 87, 40, 0.04) 48%, transparent 75%);
+  filter: blur(18px);
+  opacity: 0;
+  animation:
+    evFadeIn 1.1s ease-out 0.15s forwards,
+    evHaloCoreBreath 5.2s ease-in-out 1.25s infinite;
+}
+
+.ev-loader-dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ev-loader-dust-dot {
+  position: absolute;
+  border-radius: 999px;
+  opacity: 0;
+  animation: evAmbientDustFloat 7.2s ease-in-out infinite;
+}
+
+.ev-loader-dust-dot--orange {
+  background: #ff641f;
+  box-shadow: 0 0 8px rgba(255, 100, 31, 0.65);
+}
+
+.ev-loader-dust-dot--silver {
+  background: #c4c0ba;
+  box-shadow: 0 0 5px rgba(196, 192, 186, 0.35);
+}
+
+.ev-loader-dust-dot--grey {
+  background: #777777;
+  box-shadow: 0 0 4px rgba(119, 119, 119, 0.25);
+}
+
+.ev-loader-progress-shell {
+  width: min(400px, 82vw);
+  margin-top: clamp(32px, 5vh, 52px);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  animation: evTextReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;
+}
+
+.ev-loader-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: clamp(12px, 1.25vw, 13.5px);
+  letter-spacing: 0.02em;
+  color: rgba(244, 240, 234, 0.84);
+}
+
+.ev-loader-status-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.25s ease;
+}
+
+.ev-loader-percent {
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: clamp(11.5px, 1.2vw, 13px);
+  letter-spacing: 0.04em;
+  color: #ff7938;
+  flex-shrink: 0;
+}
+
+.ev-loader-track {
+  position: relative;
+  width: 100%;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: visible;
+}
+
+.ev-loader-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c93d18 0%, #ff5728 52%, #ff8a32 82%, #ffb347 100%);
+  box-shadow: 0 0 12px rgba(255, 87, 40, 0.55), 0 0 4px rgba(255, 179, 71, 0.4);
+  transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.ev-loader-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 242, 212, 0.75) 50%, transparent 100%);
+  animation: evProgressSheen 1.85s ease-in-out infinite;
+}
+
+.ev-loader-tip {
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #ffe09e;
+  box-shadow: 0 0 10px 2px rgba(255, 138, 50, 0.9), 0 0 18px 4px rgba(255, 87, 40, 0.5);
+  transform: translate(-50%, -50%);
+  transition: left 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  pointer-events: none;
+}
+
+@keyframes evLoaderAmbientBreath {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes evHaloCoreBreath {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translate(-50%, -58%) scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -58%) scale(1.06);
+  }
+}
+
+@keyframes evAmbientDustFloat {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.68;
+    transform: translate3d(var(--d-x, 8px), var(--d-y, -10px), 0);
+  }
+}
+
+@keyframes evProgressSheen {
+  0% {
+    transform: translate3d(-130%, 0, 0);
+  }
+  100% {
+    transform: translate3d(310%, 0, 0);
+  }
+}
+
+html[data-motion='calm'] .ev-icon-img.ev-icon--animated,
+html[data-motion='calm'] .ev-icon-img.ev-icon--cinematic,
+html[data-motion='calm'] .ev-loader-ambient,
+html[data-motion='calm'] .ev-loader-halo-core,
+html[data-motion='calm'] .ev-loader-dust-dot,
+html[data-motion='calm'] .ev-loader-fill::after,
+html[data-motion='calm'] .ev-icon--animated .ev-particle-slot,
+html[data-motion='calm'] .ev-icon--animated .ev-particle,
+html[data-motion='calm'] .ev-icon--animated .ev-particle--stardust,
+html[data-motion='calm'] .ev-icon--animated .ev-doc-outline,
+html[data-motion='calm'] .ev-icon--animated .ev-doc-fold,
+html[data-motion='calm'] .ev-icon--animated .ev-doc-line,
+html[data-motion='calm'] .ev-icon--animated .ev-doc-sweep,
+html[data-motion='calm'] .ev-icon--animated .ev-orbit-back,
+html[data-motion='calm'] .ev-icon--animated .ev-orbit-glow,
+html[data-motion='calm'] .ev-icon--animated .ev-orbit-core,
+html[data-motion='calm'] .ev-icon--animated .ev-orbit-trail,
+html[data-motion='calm'] .ev-icon--animated .ev-orbit-ambient,
+html[data-motion='calm'] .ev-icon--animated .ev-orbit-flare,
+html[data-motion='calm'] .ev-icon--animated .ev-node-group,
+html[data-motion='calm'] .ev-logo-root--animated .ev-logo-evidence,
+html[data-motion='calm'] .ev-logo-root--animated .ev-logo-ai,
+html[data-motion='calm'] .ev-logo-root--animated .ev-logo-tagline,
+html[data-motion='calm'] .ev-logo-root--animated .ev-logo-tagline-line,
+html[data-motion='calm'] .ev-loader-progress-shell {
+  animation: none !important;
+  opacity: 1 !important;
+  stroke-dashoffset: 0 !important;
+  transform: none !important;
+}
+
+html[data-motion='calm'] .ev-icon--animated .ev-doc-sweep,
+html[data-motion='calm'] .ev-icon--animated .ev-orbit-ambient,
+html[data-motion='calm'] .ev-icon--animated .ev-orbit-traveler {
+  display: none !important;
+}
+
+html[data-motion='calm'] .ev-logo-root--animated .ev-logo-ai {
+  background: none !important;
+  color: var(--ev-ai) !important;
+}
+
+html[data-motion='calm'] .ev-logo-root--animated .ev-logo-tagline {
+  letter-spacing: 0.22em !important;
+}
+
+@media (max-width: 1024px) {
+  .ev-loader-stage .ev-logo-root--xl {
+    gap: clamp(14px, 2vw, 22px);
+  }
+
+  .ev-loader-stage .ev-logo-root--xl .ev-icon-svg {
+    width: clamp(72px, 10.5vw, 100px);
+    height: clamp(72px, 10.5vw, 100px);
+  }
+
+  .ev-loader-stage .ev-logo-root--xl .ev-logo-wordmark {
+    font-size: clamp(40px, 5.8vw, 56px);
+  }
+
+  .ev-loader-stage .ev-logo-root--xl .ev-logo-tagline {
+    font-size: clamp(8.5px, 1.15vw, 10.5px);
+  }
+}
+
+@media (max-width: 640px) {
+  .ev-loader-overlay {
+    padding: 20px 14px;
+  }
+
+  .ev-loader-stage .ev-logo-root--xl,
+  .ev-loader-stage .ev-logo-root--full {
+    flex-direction: row;
+    text-align: left;
+    gap: clamp(9px, 2.6vw, 13px);
+  }
+
+  .ev-loader-stage .ev-logo-root--xl .ev-icon-svg {
+    width: clamp(46px, 12.2vw, 64px);
+    height: clamp(46px, 12.2vw, 64px);
+  }
+
+  .ev-loader-stage .ev-logo-root--xl .ev-logo-wordmark {
+    font-size: clamp(27px, 7.5vw, 38px);
+  }
+
+  .ev-loader-stage .ev-logo-root--xl .ev-logo-tagline {
+    font-size: clamp(6px, 1.6vw, 8px);
+    letter-spacing: 0.14em;
+  }
+
+  .ev-loader-stage .ev-logo-root--xl .ev-logo-tagline-row {
+    gap: 6px;
+    margin-top: 5px;
+  }
+
+  .ev-loader-stage .ev-logo-root--xl .ev-logo-tagline-line {
+    min-width: 8px;
+  }
+}
+
+/* =========================================================================
+   AUTH NAVBAR LOGO — Brisk ~1.35s choreographed entrance & subtle living glow
+   ========================================================================= */
+
+.ev-logo-root--auth .ev-icon--animated .ev-particle-slot {
+  animation-duration: 0.56s;
+  animation-delay: calc(var(--p-delay, 0.04s) * 0.45);
+}
+
+.ev-logo-root--auth .ev-icon--animated .ev-particle {
+  animation-duration: 5.2s;
+  animation-delay: calc(var(--p-fdelay, 0.8s) * 0.6);
+}
+
+.ev-logo-root--auth .ev-icon--animated .ev-doc-outline {
+  animation: evStrokeDraw 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
+}
+
+.ev-logo-root--auth .ev-icon--animated .ev-doc-fold {
+  animation: evFadeScaleIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.44s forwards;
+}
+
+.ev-logo-root--auth .ev-icon--animated .ev-doc-line--1 {
+  animation: evStrokeDraw 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+}
+
+.ev-logo-root--auth .ev-icon--animated .ev-doc-line--2 {
+  animation: evStrokeDraw 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
+}
+
+.ev-logo-root--auth .ev-icon--animated .ev-doc-line--3 {
+  animation: evStrokeDraw 0.24s cubic-bezier(0.22, 1, 0.36, 1) 0.58s forwards;
+}
+
+.ev-logo-root--auth .ev-icon--animated .ev-doc-sweep {
+  animation: evDocLightSweep 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.56s forwards;
+}
+
+.ev-logo-root--auth .ev-icon--animated .ev-orbit-back {
+  animation: evStrokeDraw 0.48s ease-out 0.44s forwards;
+}
+
+.ev-logo-root--auth .ev-icon--animated .ev-orbit-glow,
+.ev-logo-root--auth .ev-icon--animated .ev-orbit-core {
+  animation: evStrokeDraw 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
+}
+
+.ev-logo-root--auth .ev-icon--animated .ev-orbit-trail {
+  animation: evStrokeDraw 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.56s forwards;
+}
+
+.ev-logo-root--auth .ev-icon--animated .ev-orbit-flare {
+  animation: evFadeIn 0.3s ease-out 0.56s forwards;
+}
+
+.ev-logo-root--auth .ev-icon--animated .ev-orbit-traveler {
+  animation: evNodeTravel 0.68s cubic-bezier(0.25, 0.9, 0.32, 1) 0.5s forwards;
+}
+
+.ev-logo-root--auth {
+  --ev-wordmark: #f5f3ef;
+  --ev-doc: #f5f3ef;
+  --ev-ai: #ff6038;
+}
+
+.ev-logo-root--auth .ev-icon--animated [data-layer='orange-particles'],
+.ev-logo-root--auth .ev-icon--animated [data-layer='grey-particles'],
+.ev-logo-root--auth.ev-logo-root--animated .ev-logo-evidence,
+.ev-logo-root--auth.ev-logo-root--animated .ev-logo-ai {
+  filter: none;
+  text-shadow: none;
+}
+
+.ev-logo-root--auth.ev-logo-root--animated .ev-logo-evidence {
+  animation: evTextReveal 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.44s forwards;
+}
+
+.ev-logo-root--auth.ev-logo-root--animated .ev-logo-ai {
+  background: none;
+  color: #ff6038;
+  animation: evTextReveal 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.56s forwards;
+}
+
+.ev-logo-root--auth .ev-icon--animated .ev-doc-sweep,
+.ev-logo-root--auth .ev-icon--animated .ev-orbit-ambient {
+  display: none;
+}
+
+.ev-logo-root--auth .ev-icon--animated .ev-node-group {
+  animation: evNodeSettle 0.32s cubic-bezier(0.22, 1, 0.36, 1) 1.04s forwards;
+}
+
+.ev-logo-root--auth .ev-icon-img.ev-icon--animated {
+  opacity: 1;
+  animation: eagle-shadow-glow 3.4s ease-in-out infinite;
+  animation-play-state: running;
+}
+
+.ev-logo-root--auth.ev-logo-root--animated .ev-logo-evidence,
+.ev-logo-root--auth.ev-logo-root--animated .ev-logo-ai {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* Keep the two-wing eagle wingbeat alive on navbar & auth headers */
+.eagle-svg--flying .eagle-wing-front,
+.eagle-svg--flying .eagle-wing-back,
+.eagle-svg--flying .eagle-lift,
+.eagle-svg--flying .eagle-body,
+.eagle-svg--flying .eagle-tail {
+  animation-play-state: running !important;
+  animation-iteration-count: infinite !important;
+}
+
+@media (any-hover: hover) {
+  .ev-logo-root--auth:hover .ev-icon-img,
+  a:hover .ev-logo-root--auth .ev-icon-img {
+    scale: 1.06;
+    filter: drop-shadow(0 0 8px rgba(255, 100, 31, 0.42));
+  }
+
+  .ev-logo-root--auth:hover .ev-node-halo,
+  a:hover .ev-logo-root--auth .ev-node-halo {
+    transform: scale(1.12);
+  }
+}
+
+@media (max-width: 640px) {
+  .ev-logo-root--auth .ev-icon--animated [data-layer='orange-particles'],
+  .ev-logo-root--auth .ev-icon--animated [data-layer='grey-particles'] {
+    filter: none;
+  }
+
+  .ev-logo-root--auth .ev-icon--animated .ev-doc-sweep,
+  .ev-logo-root--auth .ev-icon--animated .ev-orbit-ambient {
+    display: none;
+  }
+
+  .ev-logo-root--auth .ev-icon--animated .ev-particle {
+    animation: none;
+    opacity: 1;
+  }
+}
